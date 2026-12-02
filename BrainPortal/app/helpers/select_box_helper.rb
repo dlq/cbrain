@@ -209,12 +209,12 @@ module SelectBoxHelper
        options_dps  = dps_in_group.map do |dp|
          opt_pair = [ dp.name, dp.id.to_s ]
          if (! dp.online?) && (! options[:offline_is_ok])
-           opt_pair[0] += " (offline)"
+           opt_pair[0] += t('select_box.offline_suffix')
            opt_pair << { :disabled => "true" }
          end
          opt_pair #  [ "DpName", "3" ]    or   [ "DpName (offline)", "3", { :disabled => "true" } ]
        end
-       grouped_oplists << [ group_title, options_dps ]  # [ "GroupName", [  [ dp1, 1 ], [dp2, 2] ] ]
+       grouped_oplists << [ t("select_box.storage_groups.#{group_title.parameterize(:separator => '_')}"), options_dps ]  # [ "GroupName", [  [ dp1, 1 ], [dp2, 2] ] ]
     end
     grouped_options = grouped_options_for_select(grouped_oplists.compact, selected)
 
@@ -255,12 +255,12 @@ module SelectBoxHelper
       selected = selector.to_s
     end
 
-    return "<strong style=\"color:red\">No Execution Servers Available</strong>".html_safe if bourreaux.nil? || bourreaux.empty?
+    return t('select_box.no_execution_servers_html') if bourreaux.nil? || bourreaux.empty?
 
     bourreaux_pairs = bourreaux.sort_by(&:name).map do |b|
        opt_pair = [ b.name, b.id.to_s ]
        if (! b.online?) && (! options[:offline_is_ok])
-         opt_pair[0] += " (offline)"
+         opt_pair[0] += t('select_box.offline_suffix')
          opt_pair << { :disabled => "true" }
        end
        opt_pair #  [ "BoName", "3" ]    or   [ "BoName", "3", { :disabled => "true" } ]
@@ -373,7 +373,7 @@ module SelectBoxHelper
           pairlist << tc_pair
         end
         if same_tool && (! same_bourreau || ordered_bourreau_ids.size == 1)
-          offline = b_is_online ? "" : " (offline)"
+          offline = b_is_online ? "" : t('select_box.offline_suffix')
           label = "On #{bourreau.name}#{offline}:"
         elsif same_bourreau && ! same_tool
           label = "For tool #{tool.name}:"
@@ -432,10 +432,11 @@ module SelectBoxHelper
     end
 
     grouped_by_category = []
-    [ "Standard Cycle", "Waiting","Failed", "Restarting", "Recovering", "Unknown"].each do |category|
+    [ "Standard Cycle", "Waiting","Failed", "Restarting", "Recovering", "Other"].each do |category|
       next unless status_grouped[category]
       sorted_statuses = status_grouped[category].sort { |a,b| cmp_status_order(a,b) }
-      grouped_by_category << [ category , sorted_statuses ]
+      sorted_labels = sorted_statuses.map { |status| [ status_label(status), status ] }
+      grouped_by_category << [ t("select_box.task_status_groups.#{category.parameterize(:separator => '_')}", :default => category), sorted_labels ]
     end
 
     grouped_options = grouped_options_for_select grouped_by_category, selected
@@ -563,7 +564,7 @@ module SelectBoxHelper
     while ! queue.empty? do
        first = queue.shift
        lev   = klass_lev[first]
-       desc  = first.direct_descendants.sort { |a,b| a.name <=> b.name }
+       desc  = first.subclasses.sort { |a,b| a.name <=> b.name }
        desc.each { |d| klass_lev[d] = lev + 1 }
        queue = desc + queue
        final << first unless !include_top && first == top
@@ -589,7 +590,8 @@ module SelectBoxHelper
 
     user_by_lock_status_hash.sort.each do |status,users_by_status|
       user_name_id = users_by_status.sort_by { |u| u.login }.map { |u| ["#{u.login} (#{u.full_name})" , u.id] }
-      ordered_by_lock_status << [status, user_name_id]
+      status_label = t("select_box.user_status_groups.#{status.parameterize(:separator => '_')}")
+      ordered_by_lock_status << [ status_label , user_name_id ]
     end
 
     ordered_by_lock_status

@@ -153,7 +153,7 @@ class TasksController < ApplicationController
              ActiveResource::TimeoutError,
              ActiveResource::MethodNotAllowed,
              ActiveResource::ResourceNotFound
-        flash.now[:notice] = "Warning: the Execution Server '#{@task.bourreau.name}' for this task is not available right now."
+        flash.now[:notice] = t('tasks.flash.bourreau_not_available', name: @task.bourreau.name )
         @task.cluster_stdout = "Execution Server is DOWN!"
         @task.cluster_stderr = "Execution Server is DOWN!"
         @task.script_text    = nil
@@ -193,7 +193,7 @@ class TasksController < ApplicationController
       end
     else # Try to propose a version; usually that's when we get just a tool_id
       if tool_id.blank?
-        flash[:error] = "Please select a tool to run."
+        flash[:error] = t('tasks.flash.select_a_tool')
         redirect_to :controller  => :userfiles, :action  => :index
         return
       end
@@ -208,7 +208,7 @@ class TasksController < ApplicationController
       ).order(:created_at).to_a
       toolconfigs.reject! { |tc| ! tc.can_be_accessed_by?(current_user) }
       if toolconfigs.empty?
-        flash[:error] = "We can't find any versions of the tool #{tool.name} available right now."
+        flash[:error] = t('tasks.flash.no_tool_versions', name: tool.name)
         redirect_to :controller  => :userfiles, :action  => :index
         return
       end
@@ -243,7 +243,7 @@ class TasksController < ApplicationController
     end
     @files   = Userfile.find_accessible_by_user(file_ids, current_user, :access_requested => access) rescue []
     if @files.count == 0
-      flash[:error] = "You must select at least one file to which you have write access."
+      flash[:error] = t('tasks.flash.select_writable_file')
       redirect_to :controller  => :userfiles, :action  => :index
       return
     end
@@ -256,21 +256,17 @@ class TasksController < ApplicationController
       end
       if bad_dps.present?
         bad_dp_report = # this report should be made into a view code partial or something, this code is ugly
-          "Some selected files are stored on Data Providers that are\n" +
-          "not accessible from execution server #{@task.bourreau.name}:\n\n"
+          t('tasks.flash.bad_dp_report_header', name: @task.bourreau.name )
         bad_dps.each do |dp|
           num_files =  @files.count { |f| f.data_provider_id == dp.id }
           bad_dp_report +=
-            "Data Provider '#{dp.name}' : #{view_pluralize(num_files, "file")}\n"
+            t('tasks.flash.bad_dp_report_line', name: dp.name, count: num_files)
         end
         bad_dps.select { |dp|
           dp.is_a?(UserkeyFlatDirSshDataProvider) &&
           dp.user.get_ssh_key_install_date(@task.bourreau_id).blank?
         }.each { |dp|
-          bad_dp_report +=
-          "\nNote: DataProvider '#{dp.name}' is a private SSH belonging to user '#{dp.user.login}',\n" +
-          "but that user has not yet pushed the key to the Execution Server.\n" +
-          "This is performed in the user's 'MyAccount' page.\n"
+          bad_dp_report += t('tasks.flash.bad_dp_report_ssh_note', name: dp.name, login: dp.user.login)
         }
         flash[:error] = bad_dp_report
         redirect_to :controller  => :userfiles, :action  => :index
@@ -297,13 +293,13 @@ class TasksController < ApplicationController
     archived_files = @files.select { |f| f.is_a?(FileCollection) && f.archived? }
     if archived_files.present?
         flash.now[:notice] ||= ""
-        flash.now[:notice]  += "\nWarning: some of the files you selected are currently archived. This is probably not how you want to process them. Consider unarchiving them before launching this task. Archived files: #{archived_files.map(&:name).join(", ")}"
+        flash.now[:notice]  += t('tasks.flash.archived_files_warning', names: archived_files.map(&:name).join(", "))
     end
 
     # Print message of the tool config was 'guessed'
     if autoconfig
       flash.now[:notice] ||= ""
-      flash.now[:notice]  += "\nWe have automatically chosen the latest version and execution server for this tool (version #{@tool_config.version_name} on #{@task.bourreau.name}), please double-check this configuration."
+      flash.now[:notice]  += t('tasks.flash.autoconfig_chosen', version: @tool_config.version_name, name: @task.bourreau.name)
       #@task.errors.add(:tool_config_id, "was chosen for you, make sure this is what you want.")
     end
 
@@ -327,13 +323,13 @@ class TasksController < ApplicationController
     @tool_config = @task.tool_config
 
     if @task.class.properties[:cannot_be_edited]
-      flash[:error] = "This task is not meant to be edited.\n"
+      flash[:error] = t('tasks.flash.not_editable')
       redirect_to :action => :show, :id => params[:id]
       return
     end
 
     if @task.status !~ /Completed|Failed|Duplicated|Terminated/
-      flash[:error] = "You cannot edit the parameters of an active task.\n"
+      flash[:error] = t('tasks.flash.active_not_editable')
       redirect_to :action => :show, :id => params[:id]
       return
     end
@@ -399,11 +395,11 @@ class TasksController < ApplicationController
     # because of the large history of old tasks that don't have
     # the attribute set.
     if @task.results_data_provider_id.blank? || @task.results_data_provider.blank?
-      @task.errors.add(:results_data_provider_id, 'must be provided')
+      @task.errors.add(:results_data_provider_id, t('tasks.errors.results_data_provider_missing'))
     end
 
     if @tool_config && @tool_config.bourreau.present? && ! @tool_config.bourreau.online?
-      @task.errors.add(:tool_config_id, 'is on an Execution Server that is currently offline')
+      @task.errors.add(:tool_config_id, t('tasks.errors.bourreau_offline'))
     end
 
     if @task.errors.any? || ! @task.valid?
@@ -411,8 +407,8 @@ class TasksController < ApplicationController
       initialize_common_form_values
       respond_to do |format|
         format.html { render :action => 'new' }
-        format.xml  { render :xml  => @task.errors, :status => :unprocessable_entity }
-        format.json { render :json => @task.errors, :status => :unprocessable_entity }
+        format.xml  { render :xml  => @task.errors, :status => :unprocessable_content }
+        format.json { render :json => @task.errors, :status => :unprocessable_content }
       end
       return
     end
@@ -434,15 +430,15 @@ class TasksController < ApplicationController
 
       # Found at least one faulty task, so inform user
       task.errors.each { |key,message| @task.errors.add(key,message) } # copy error messages, if any
-      @task.errors.add(:base, "While creating a set of tasks, at least one of them was found to be invalid, probably because a file selected as input was not appropriate.")
+      @task.errors.add(:base, t('tasks.errors.invalid_task_in_set'))
       flash.now[:error] += af_messages
 
       # Re-render the form
       initialize_common_form_values
       respond_to do |format|
         format.html { render :action => 'new' }
-        format.xml  { render :xml  => @task.errors, :status => :unprocessable_entity }
-        format.json { render :json => @task.errors, :status => :unprocessable_entity }
+        format.xml  { render :xml  => @task.errors, :status => :unprocessable_content }
+        format.json { render :json => @task.errors, :status => :unprocessable_content }
       end
       return
     end
@@ -450,11 +446,7 @@ class TasksController < ApplicationController
     # Create a bunch of tasks and launch them, either in background or in foreground
     tl_messages = create_tasklist_from_initial_task(@task,tasklist)
 
-    if tasklist.size == 1
-      flash[:notice] += "Launching a #{@task.pretty_name} task in background."
-    else
-      flash[:notice] += "Launching #{tasklist.size} #{@task.pretty_name} tasks in background."
-    end
+    flash[:notice] += t('tasks.flash.launching', pretty_name: @task.pretty_name, count: tasklist.size)
     flash[:notice] += "\n#{af_messages.strip}" if af_messages.present?
     flash[:notice] += "\n#{ftl_message.strip}" if ftl_message.present?
     flash[:notice] += "\n#{tl_messages.strip}" if tl_messages.present?
@@ -532,7 +524,7 @@ class TasksController < ApplicationController
     begin
       messages += @task.wrapper_after_form
     rescue CbrainError, CbrainNotice => ex
-      @task.errors.add(:base, "#{ex.class.to_s.sub(/Cbrain/,"")} in form: #{ex.message}\n")
+      @task.errors.add(:base, t('activerecord.errors.models.portal_task.in_form', :kind => ex.class.to_s.sub(/Cbrain/,""), :error => ex.message))
     end
 
     unless @task.errors.empty? && @task.valid?
@@ -552,7 +544,7 @@ class TasksController < ApplicationController
     @task.save_with_logging(current_user, %w( results_data_provider_id ))
 
     flash[:notice] += messages + "\n" unless messages.blank?
-    flash[:notice] += "New task parameters saved. See the logs for changes, if any.\n"
+    flash[:notice] += t('tasks.flash.params_saved')
     redirect_to :action => :show, :id => @task.id
   end
 
@@ -571,7 +563,7 @@ class TasksController < ApplicationController
 
     # If commit_name undef
     unless commit_name.present?
-      flash[:error] = "No operation to perform."
+      flash[:error] = t('tasks.flash.no_operation')
       redirect_to :action => :index, :format  => request.format.to_sym
       return
     end
@@ -605,14 +597,14 @@ class TasksController < ApplicationController
       end
 
     if unable_to_update.present?
-      flash[:error] = "You do not have access to this #{unable_to_update}."
+      flash[:error] = t('tasks.flash.no_access_to', type: unable_to_update )
       redirect_to :action => :index, :format  => request.format.to_sym
       return
     end
 
     # For unknown field
     if field_to_update == :unknown
-      flash[:error] = "Unknown field to update."
+      flash[:error] = t('tasks.flash.unknown_field')
       redirect_to :action => :index, :format  => request.format.to_sym
       return
     end
@@ -629,13 +621,13 @@ class TasksController < ApplicationController
       new_tasklist = tasklist.dup
       new_tasklist.reject! { |task| ! task.has_owner_access?(current_user) }
       failed_tasks = tasklist - new_tasklist
-      failed_list["you don't have access to this task(s)"]  = failed_tasks if failed_tasks.present?
+      failed_list[t('tasks.update_notifications.no_access')]  = failed_tasks if failed_tasks.present?
       tasklist     = new_tasklist
 
       operation =
         case field_to_update
           when :user
-            ["update_attributes", {:user_id => new_user_id}]
+            ["update", {:user_id => new_user_id}]
           when :group
             user_to_avail_group_ids = {}
             new_tasklist = tasklist.dup
@@ -646,9 +638,9 @@ class TasksController < ApplicationController
               (! user_to_avail_group_ids[t_uid][new_group_id])
             end
             failed_tasks = tasklist - new_tasklist
-            failed_list["new group is not accessible by task's owner"] = failed_tasks if failed_tasks.present?
+            failed_list[t('tasks.update_notifications.group_not_accessible')] = failed_tasks if failed_tasks.present?
             tasklist     = new_tasklist
-            ["update_attributes", {:group_id => new_group_id}]
+            ["update", {:group_id => new_group_id}]
           when :results_data_provider
             user_to_avail_dp_ids = {}
             new_tasklist = tasklist.dup
@@ -659,9 +651,9 @@ class TasksController < ApplicationController
               (! user_to_avail_dp_ids[t_uid][new_dp_id])
             end
             failed_tasks = tasklist - new_tasklist
-            failed_list["new data provider is not accessible by task's owner"] = failed_tasks if failed_tasks.present?
+            failed_list[t('tasks.update_notifications.provider_not_accessible')] = failed_tasks if failed_tasks.present?
             tasklist     = new_tasklist
-            ["update_attributes", {:results_data_provider_id => new_dp_id}]
+            ["update", {:results_data_provider_id => new_dp_id}]
           when :tool_config
             user_to_avail_new_tool_config = {}
             old_tcid_to_tool_id           = {}
@@ -678,9 +670,9 @@ class TasksController < ApplicationController
               (user_to_avail_new_tool_config[t_uid] == 0) || (old_tcid_to_tool_id[old_tcid] != new_tool_config.tool_id) || (old_bid != new_tool_config.bourreau_id)
             end
             failed_tasks = tasklist - new_tasklist
-            failed_list["error when updating tool config"] = failed_tasks if failed_tasks.present?
+            failed_list[t('tasks.update_notifications.tool_config_error')] = failed_tasks if failed_tasks.present?
             tasklist     = new_tasklist
-            ["update_attributes", {:tool_config_id => new_tool_config.id}]
+            ["update", {:tool_config_id => new_tool_config.id}]
         end
 
       tasklist.each { |task| success_list << task if task.send(*operation) }
@@ -688,23 +680,23 @@ class TasksController < ApplicationController
       if do_in_spawn
         # Message for successful actions
         if success_list.present?
-          notice_message_sender("Finished sending update to your task(s)", success_list)
+          notice_message_sender(t('tasks.update_notifications.success'), success_list)
         end
         # Message for failed actions
         if failed_list.present?
-          error_message_sender("Failed to update your task(s)", failed_list)
+          error_message_sender(t('tasks.update_notifications.failure'), failed_list)
         end
       end
 
     end # End of spawn_if block
 
     if do_in_spawn
-      flash[:notice] = "The tasks are being updated in background."
+      flash[:notice] = t('tasks.flash.updating_in_background')
     else
-     flash[:notice] = "Successfully updated #{view_pluralize(success_list.count, "task")}." if success_list.present?
+     flash[:notice] = t('tasks.flash.updated', count: success_list.count ) if success_list.present?
      failure_count  = 0
      failed_list.each_value { |v| failure_count += v.size }
-     flash[:error]  = "Failed to update #{view_pluralize(failure_count, "task")}." if failure_count > 0
+     flash[:error]  = t('tasks.flash.update_failed', count: failure_count) if failure_count > 0
     end
 
     redirect_to :action => :index, :format  => request.format.to_sym
@@ -725,7 +717,7 @@ class TasksController < ApplicationController
     # Validate the presence of operation
     operation  = params[:operation]
     if operation.nil? || operation.empty? || (! operation.is_a?(String))
-      flash[:notice] = "Task list has been refreshed."
+      flash[:notice] = t('tasks.flash.list_refreshed')
       respond_to do |format|
         format.html { redirect_to :action => :index }
         format.json { render :json => { :message => 'No operation selected' } }
@@ -746,7 +738,7 @@ class TasksController < ApplicationController
       .compact
 
     if tasklist.empty?
-      flash[:error] = "No tasks selected?"
+      flash[:error] = t('tasks.flash.no_tasks_selected')
       respond_to do |format|
         format.html { redirect_to :action => :index }
         format.json { render :json => { :message => 'No tasks selected' } }
@@ -778,8 +770,8 @@ class TasksController < ApplicationController
     failed_list.each_value  { |v| failure_size += v.size }
     skipped_size  = 0
     skipped_list.each_value { |v| skipped_size += v.size }
-    flash[:notice]  = "Number of tasks notified: #{success_list.size} OK, #{skipped_size} skipped, #{failure_size} failed.\n"
-    flash[:notice] += "See also the Ongoing tab for tracking the progress of these changes.\n" if results[:bac_ids].present?
+    flash[:notice]  = t('tasks.flash.tasks_notified', ok: success_list.size, skipped: skipped_size, failed: failure_size )
+    flash[:notice] += t('tasks.flash.see_ongoing_tab') if results[:bac_ids].present?
 
     respond_to do |format|
       format.html { redirect_to :action => :index }
@@ -878,13 +870,13 @@ class TasksController < ApplicationController
           end
 
           # MASS NEW STATUS
-          new_status  = PortalTask::OperationToNewStatus[operation] # from HTML form keyword to Task object keyword
+          new_status  = OperationToNewStatus[operation] # from HTML form keyword to Task object keyword
           oktasks = btasklist.select do |t|
-            PortalTask::AllowedOperationsHash[[t.status,new_status]]
+            AllowedOperationsHash[[t.status,new_status]]
           end
           if oktasks.size > 0
             bac_klass = operation_to_bac[operation]
-            cb_error "Cannot find BackgroundActivity class required for '#{operation}'" if ! bac_klass
+            cb_error t('tasks.errors.no_bac_class_for_operation', operation: operation ) if ! bac_klass
 
             bac = bac_klass.local_new(current_user.id, oktasks.map(&:id), bid, {})
             bac.options[:nozip]                    = nozip           if nozip && operation =~ /^archive(_file)?$/
@@ -930,15 +922,15 @@ class TasksController < ApplicationController
     @task = current_user.available_tasks.find(task_id)
 
     # Check stuff
-    cb_error "This task doesn't have the capabilities to publish to Zenodo.", :redirect => task_path(@task) unless
+    cb_error t('tasks.errors.zenodo_not_capable'), :redirect => task_path(@task) unless
       @task.has_zenodo_capabilities?
-    cb_error "You have not configured any Zenodo token in your account.", :redirect => task_path(@task) unless
+    cb_error t('tasks.errors.zenodo_no_token'), :redirect => task_path(@task) unless
       current_user.has_zenodo_credentials?
-    cb_error "This task is archived, unarchived it first.", :redirect => task_path(@task) if
+    cb_error t('tasks.errors.zenodo_task_archived'), :redirect => task_path(@task) if
       @task.archived_status
-    cb_error "This task is on an execution server that is unavailable.", :redirect => task_path(@task) unless
+    cb_error t('tasks.errors.zenodo_bourreau_unavailable'), :redirect => task_path(@task) unless
       @task.bourreau.is_alive?
-    cb_error "You have to be the owner of the task to publish its outputs.", :redirect => task_path(@task) if
+    cb_error t('tasks.errors.zenodo_not_owner'), :redirect => task_path(@task) if
       current_user.id != @task.user_id
 
     # Any of these can be nil
@@ -949,7 +941,7 @@ class TasksController < ApplicationController
     zenodo_userfile_ids = @task.zenodo_outputfile_ids
     @zenodo_userfiles   = zenodo_userfiles_from_ids(zenodo_userfile_ids)
     if (@zenodo_userfiles.compact.empty?)
-      cb_error "This task doesn't seem to have produced any publishable outputs.", :redirect => task_path(@task)
+      cb_error t('tasks.errors.zenodo_no_outputs'), :redirect => task_path(@task)
     end
 
     # Figure out at what 'step' of the process we are at:
@@ -972,7 +964,7 @@ class TasksController < ApplicationController
       @zenodo_deposit = find_existing_deposit(deposit_id)
       if @zenodo_deposit.nil?
         # Oh? It must have been deleted? TODO: check if still the case after published?
-        message = "Warning: Deposit ##{deposit_id} (#{zsite}) has disappeared from Zenodo."
+        message = t('tasks.flash.zenodo_deposit_disappeared', id: deposit_id , site: zsite )
 
         # Zap task's deposit info
         @task.zenodo_deposit_id = nil
@@ -1031,9 +1023,9 @@ class TasksController < ApplicationController
     @task   = current_user.available_tasks.find(task_id)
 
     if @task.zenodo_doi.present?
-      cb_error "A deposit has already been published.", :redirect => zenodo_task_path(@task)
+      cb_error t('tasks.errors.zenodo_already_published'), :redirect => zenodo_task_path(@task)
     elsif @task.zenodo_deposit_id.present?
-      cb_error "A deposit has already been created.", :redirect => zenodo_task_path(@task)
+      cb_error t('tasks.errors.zenodo_already_created'), :redirect => zenodo_task_path(@task)
     end
 
     @zenodo_deposit     = ZenodoClient::Deposit.new(         zenodo_deposit_params.to_h          )
@@ -1056,7 +1048,7 @@ class TasksController < ApplicationController
     # many fields are mandatory, they can be left blank during the
     # initial creation.
     if (! @zenodo_deposit.valid?)
-      flash.now[:error] = "The deposit information seems invalid."
+      flash.now[:error] = t('tasks.flash.zenodo_deposit_invalid')
       render :zenodo
       return
     end
@@ -1076,7 +1068,7 @@ class TasksController < ApplicationController
 
   rescue ZenodoClient::ApiError => ex
     if ex.message == 'FORBIDDEN'
-      cb_error "Cannot create the initial Zenodo deposit. It is likely your token is invalid or it doesn't have the proper scopes. Try using a new token.", :redirect => task_path(@task)
+      cb_error t('tasks.errors.zenodo_deposit_create_failed'), :redirect => task_path(@task)
     else
       raise ex
     end
@@ -1091,7 +1083,7 @@ class TasksController < ApplicationController
     @task   = current_user.available_tasks.find(task_id)
 
     if @task.zenodo_doi.present? && ! @task.zenodo_doi.starts_with?(ZenodoHelper::ZenodoSandboxDOIPrefix)
-      cb_error "This task's outputs have already been published and we cannot reset its publication state any more."
+      cb_error t('tasks.errors.zenodo_cannot_reset')
     end
 
     # Remember original IDs
@@ -1224,9 +1216,9 @@ class TasksController < ApplicationController
         begin
           #Process.setproctitle "ZenodoUpload ID=#{userfile.id} #{idx+1}/#{userfiles.size}"
           upload_userfile_to_deposit(deposit, userfile)
-          uploaded << "File: #{userfile.name} (ID=#{userfile.id})"
+          uploaded << t('tasks.zenodo_notifications.file', name: userfile.name, id: userfile.id)
         rescue => ex
-          errors   << "File: #{userfile.name} (ID=#{userfile.id}): #{ex.class}: #{ex.message}"
+          errors   << t('tasks.zenodo_notifications.file_error', name: userfile.name, id: userfile.id, error: "#{ex.class}: #{ex.message}")
         end
       end
 
@@ -1251,18 +1243,18 @@ class TasksController < ApplicationController
       if errors.present?
         Message.send_message(current_user,
           :message_type  => 'error',
-          :header        => "Could not send a file to Zenodo",
-          :description   => "Some errors occurred while sending files to Zenodo",
-          :variable_text => "For #{view_pluralize(errors.size,"file")}:\n" + errors.join("\n")
+          :header        => t('tasks.zenodo_notifications.failure_header'),
+          :description   => t('tasks.zenodo_notifications.failure_description'),
+          :variable_text => t('tasks.zenodo_notifications.for_files', count: errors.size) + errors.join("\n")
         )
       end
 
       if uploaded.present?
         Message.send_message(current_user,
           :message_type  => 'notice',
-          :header        => "Uploaded files to Zenodo",
-          :description   => "These files were uploaded to Zenodo",
-          :variable_text => "For #{view_pluralize(uploaded.size,"file")}:\n" + uploaded.join("\n")
+          :header        => t('tasks.zenodo_notifications.success_header'),
+          :description   => t('tasks.zenodo_notifications.success_description'),
+          :variable_text => t('tasks.zenodo_notifications.for_files', count: uploaded.size) + uploaded.join("\n")
         )
       end
     end
@@ -1291,11 +1283,11 @@ class TasksController < ApplicationController
   end
 
   def upload_text_data_to_deposit(deposit, text, filename) #:nodoc:
-    cb_error "No content provided" if text.blank?
+    cb_error t('tasks.errors.no_content') if text.blank?
 
     # Prep temp file
     tmpdir = "/tmp/zenodo-upload-#{deposit.id}"
-    Dir.mkdir(tmpdir, 0700) unless Dir.exists?(tmpdir)
+    Dir.mkdir(tmpdir, 0700) unless Dir.exist?(tmpdir)
     content_path = "#{tmpdir}/#{filename}"
     File.open(content_path, "w:BINARY") { |fh| fh.write(text) }
 
@@ -1304,7 +1296,7 @@ class TasksController < ApplicationController
 
     return nil # it means all is OK
   rescue => ex
-    return "File: #{filename}: #{ex.class}: #{ex.message}"
+    return t('tasks.zenodo_notifications.text_file_error', name: filename, error: "#{ex.class}: #{ex.message}")
   ensure
     File.unlink(content_path) rescue nil
   end
@@ -1314,9 +1306,9 @@ class TasksController < ApplicationController
     cache   = filecollection.cache_full_path
     tmpdir  = "/tmp/zenodo-upload-#{deposit.id}"
     tmpbase = "#{tmpdir}/#{filecollection.name}.tar.gz"
-    Dir.mkdir(tmpdir, 0700) unless Dir.exists?(tmpdir)
+    Dir.mkdir(tmpdir, 0700) unless Dir.exist?(tmpdir)
     ret     = system "cd #{cache.parent.to_s.bash_escape} && tar -czf #{tmpbase} #{filecollection.name.bash_escape}"
-    cb_error "Cannot create tmp tar file for FileCollection ##{filecollection.id}" unless ret
+    cb_error t('tasks.errors.tmp_tar_failed', id: filecollection.id ) unless ret
     tmpbase
   end
 
@@ -1391,7 +1383,7 @@ class TasksController < ApplicationController
   def create_initial_task_from_form(new_task_info, tool_id = nil) #:nodoc:
 
     # Safety check
-    cb_error "Got argument that is not a ActionController::Parameters set with permitted=true..." unless
+    cb_error t('tasks.errors.bad_params_argument') unless
       new_task_info.is_a?(ActionController::Parameters) and new_task_info.permitted?
 
     # For historical reasons, the web interface sends both a tool_id and a tool_config_id.
@@ -1427,7 +1419,7 @@ class TasksController < ApplicationController
     if tool_config && tool_config.bourreau
       task.bourreau = tool_config.bourreau
     else
-      task.errors.add(:base, "Please select a Server and a Version for the tool.")
+      task.errors.add(:base, t('tasks.errors.select_server_and_version'))
     end
 
     # Security checks
@@ -1534,7 +1526,7 @@ class TasksController < ApplicationController
 
       if spawn_messages.present?
         Message.send_message(current_user, {
-          :header        => "Submitted #{tasklist.size} #{maintask.pretty_name} tasks; some messages follow.",
+          :header        => t('task_submission_notifications.submitted', count: tasklist.size, tool: maintask.pretty_name),
           :message_type  => :notice,
           :variable_text => spawn_messages
           }
@@ -1590,7 +1582,7 @@ class TasksController < ApplicationController
     if commit_name == :load_preset
       preset_id = params[:load_preset_id] # used for delete too
       if (! preset_id.blank?) && preset = CbrainTask.where(:id => preset_id, :status => [ 'Preset', 'SitePreset' ]).first
-        flash[:notice] += "Loaded preset '#{preset.short_description}'.\n"
+        flash[:notice] += t('tasks.flash.preset_loaded', description: preset.short_description)
         old_params = @task.params.clone
         @task.params         = preset.params
         @task.description    = @task.description || ""
@@ -1603,12 +1595,12 @@ class TasksController < ApplicationController
           if preset.tool_config.bourreau.online?
             @task.tool_config = preset.tool_config
           else
-            flash[:error] += "Warning: the preset's version of the tool is on an Execution server that is currently offline. Double-check the version you really need."
+            flash[:error] += t('tasks.flash.preset_bourreau_offline')
           end
         end
         @task.bourreau = @task.tool_config.bourreau if @task.tool_config
       else
-        flash[:notice] += "No preset selected, so parameters are unchanged.\n"
+        flash[:notice] += t('tasks.flash.no_preset_selected')
       end
     end
 
@@ -1617,12 +1609,12 @@ class TasksController < ApplicationController
       if (! preset_id.blank?) && preset = CbrainTask.where(:id => preset_id, :status => [ 'Preset', 'SitePreset' ]).first
         if preset.user_id == current_user.id
           preset.delete
-          flash[:notice] += "Deleted preset '#{preset.short_description}'.\n"
+          flash[:notice] += t('tasks.flash.preset_deleted', description: preset.short_description)
         else
-          flash[:notice] += "Cannot delete a preset that doesn't belong to you.\n"
+          flash[:notice] += t('tasks.flash.preset_delete_not_owner')
         end
       else
-        flash[:notice] += "No preset selected, so parameters are unchanged.\n"
+        flash[:notice] += t('tasks.flash.no_preset_selected')
       end
     end
 
@@ -1635,9 +1627,9 @@ class TasksController < ApplicationController
       else
         preset_id = params[:save_preset_id]
         preset    = CbrainTask.where(:id => preset_id, :status => [ 'Preset', 'SitePreset' ]).first
-        cb_error "No such preset ID '#{preset_id}'" unless preset
+        cb_error t('tasks.errors.no_such_preset', id: preset_id) unless preset
         if preset.user_id != current_user.id
-          flash[:error] += "Cannot update a preset that does not belong to you.\n"
+          flash[:error] += t('tasks.flash.preset_update_not_owner')
           return
         end
         preset.params = @task.params.clone
@@ -1668,7 +1660,7 @@ class TasksController < ApplicationController
 
       preset.save!
 
-      flash[:notice] += "Saved preset '#{preset.short_description}'.\n"
+      flash[:notice] += t('tasks.flash.preset_saved', description: preset.short_description)
     end
   end
 
@@ -1737,7 +1729,9 @@ class TasksController < ApplicationController
 
     # Nice string representation of this filter for +pretty_scope_filter+.
     def to_s
-      "Status: #{@value.to_s.humanize}"
+      key   = TasksHelper::StatusI18nKeys[@value.to_s]
+      label = key ? I18n.t("tasks.statuses.#{key}", :default => @value.to_s.humanize) : @value.to_s.humanize
+      I18n.t('scope_filters.status', :value => label)
     end
 
     # The methods below are StatusFilter specific versions of the Scope::Filter
@@ -1789,7 +1783,7 @@ class TasksController < ApplicationController
       return nil unless hash.is_a?(Hash)
 
       hash = hash.with_indifferent_access unless
-        hash.is_a?(HashWithIndifferentAccess)
+        hash.is_a?(ActiveSupport::HashWithIndifferentAccess)
 
       filter = self.new
       value = (hash['value'] || hash['v']).to_s.downcase
@@ -1820,6 +1814,106 @@ class TasksController < ApplicationController
         }
       )
     end
+  end
+
+  #####################################################################
+  # Task States Transition Tables (For validating user actions)
+  #####################################################################
+
+  private
+
+  # This associate one of the keywords we use in the interface
+  # to a task status that 'implements' the operation (basically,
+  # simply setting the task's status to the value modifies the
+  # task's state). This is used in the tasks controller.
+  OperationToNewStatus = {
+    # HTML page keyword   =>  New status
+    #------------------   -----------------
+    "hold"                => "On Hold",
+    "release"             => "Queued",
+    "suspend"             => "Suspended",
+    "resume"              => "On CPU",
+    "terminate"           => "Terminated",
+    "recover"             => "Recover",
+    "restart_setup"       => "Restart Setup",
+    "restart_cluster"     => "Restart Cluster",
+    "restart_postprocess" => "Restart PostProcess",
+    "duplicate"           => "Duplicated",
+    "archive"             => "ArchiveWorkdir",
+    "archive_file"        => "ArchiveWorkdirAsFile",
+    "unarchive"           => "UnarchiveWorkdir",
+    "zap_wd"              => "RemoveWorkdir",
+    "save_wd"             => "SaveWorkdir",
+  }
+
+  # In order to optimize the set of state transitions
+  # allowed in the tasks, this hash list when we can
+  # attempt to change the tasks states. This is
+  # used by the tasks controller so as not to send
+  # messages to Bourreaux to do stuff on tasks that
+  # are not ready for it anyway.
+  AllowedOperations = { # 'Destroy' is handled differently and separately
+
+    #===============================================================================
+    # Active states
+    #===============================================================================
+
+    # Current                          => List of states we can change to
+    #--------------------------------  ---------------------------------------------
+    "New"                              => [               "Terminated"              ],
+    "Queued"                           => [ "Duplicated", "Terminated", "On Hold"   ],
+    "On Hold"                          => [ "Duplicated", "Terminated", "Queued"    ],
+    "On CPU"                           => [ "Duplicated", "Terminated", "Suspended" ],
+    "Suspended"                        => [ "Duplicated", "Terminated", "On CPU"    ],
+
+    #===============================================================================
+    # Passive states
+    #===============================================================================
+
+    # Current                          => List of states we can change to
+    #--------------------------------  ---------------------------------------------
+    "Failed To Setup"                  => [ "Duplicated", "Recover", "ArchiveWorkdir", "ArchiveWorkdirAsFile", "UnarchiveWorkdir", "RemoveWorkdir", "SaveWorkdir" ],
+    "Failed On Cluster"                => [ "Duplicated", "Recover", "ArchiveWorkdir", "ArchiveWorkdirAsFile", "UnarchiveWorkdir", "RemoveWorkdir", "SaveWorkdir" ],
+    "Failed To PostProcess"            => [ "Duplicated", "Recover", "ArchiveWorkdir", "ArchiveWorkdirAsFile", "UnarchiveWorkdir", "RemoveWorkdir", "SaveWorkdir" ],
+    "Failed Setup Prerequisites"       => [ "Duplicated", "Recover", "ArchiveWorkdir", "ArchiveWorkdirAsFile", "UnarchiveWorkdir", "RemoveWorkdir", "SaveWorkdir" ],
+    "Failed PostProcess Prerequisites" => [ "Duplicated", "Recover", "ArchiveWorkdir", "ArchiveWorkdirAsFile", "UnarchiveWorkdir", "RemoveWorkdir", "SaveWorkdir" ],
+    "Terminated"                       => [ "Duplicated", "Restart Setup", "ArchiveWorkdir", "ArchiveWorkdirAsFile", "UnarchiveWorkdir", "RemoveWorkdir", "SaveWorkdir" ],
+    "Completed"                        => [ "Duplicated", "Restart Setup", "Restart Cluster", "Restart PostProcess", "ArchiveWorkdir", "ArchiveWorkdirAsFile", "UnarchiveWorkdir", "RemoveWorkdir", "SaveWorkdir" ],
+    "Duplicated"                       => [ "Restart Setup" ],
+
+    #===============================================================================
+    # Killed ruby code... (bourreau will check it's more than 8 hours ago)
+    #===============================================================================
+
+    # Current                          => List of states we can change to
+    #--------------------------------  ---------------------------------------------
+    "Setting Up"                       => [ "Duplicated", "Terminated" ],
+    "Post Processing"                  => [ "Duplicated", "Terminated" ],
+    "Restarting Setup"                 => [ "Duplicated", "Terminated" ],
+    "Restarting Cluster"               => [ "Duplicated", "Terminated" ],
+    "Restarting PostProcess"           => [ "Duplicated", "Terminated" ],
+    "Recovering Setup"                 => [ "Duplicated", "Terminated" ],
+    "Recovering Cluster"               => [ "Duplicated", "Terminated" ],
+    "Recovering PostProcess"           => [ "Duplicated", "Terminated" ],
+
+    #===============================================================================
+    # Special states used by serializers and parallelizers
+    #===============================================================================
+
+    "Standby"                          => [],
+    "Configured"                       => [ "Terminated" ],
+    "Preset"                           => []   # kind of dummy last entry
+
+    # Other transitions are not used by the interface,
+    # as they cannot be triggered by the user. For
+    # instance, "On CPU" to "Data Ready", which is
+    # handled by the Bourreau Workers.
+  }
+
+  # This constant is a direct way of accessing AllowedOperations, with
+  # true returned from AllowedOperationsHash[[state,newstate]]
+  AllowedOperationsHash = AllowedOperations.inject({}) do |hash,(state,newstates)|
+    newstates.each { |newstate| hash[[state,newstate]]=true } ; hash
   end
 
 end

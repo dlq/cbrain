@@ -25,7 +25,6 @@ require 'fileutils'
 require 'pathname'
 require 'socket'
 require 'digest/md5'
-require 'file_info'
 
 #
 # = Data Provider interface
@@ -520,7 +519,7 @@ class DataProvider < ApplicationRecord
     localpath = localpath.to_s # in case we get a Pathname
     cb_error "Error: provider #{self.name} is offline."                                   unless self.online?
     cb_error "Error: provider #{self.name} is read_only."                                 if     self.read_only?
-    cb_error "Error: file does not exist: '#{localpath}'."                                unless File.exists?(localpath)
+    cb_error "Error: file does not exist: '#{localpath}'."                                unless File.exist?(localpath)
     cb_error "Error: file #{userfile.name} is immutable."                                 if     userfile.immutable?
     cb_error "Error: incompatible directory '#{localpath}' given for a SingleFile."       if
         userfile.is_a?(SingleFile)     && File.directory?(localpath)
@@ -531,11 +530,11 @@ class DataProvider < ApplicationRecord
     SyncStatus.ready_to_modify_cache(userfile) do
       needslash=""
       if File.directory?(localpath)
-        FileUtils.remove_entry(dest, true) if File.exists?(dest) && ! File.directory?(dest)
+        FileUtils.remove_entry(dest, true) if File.exist?(dest) && ! File.directory?(dest)
         Dir.mkdir(dest) unless File.directory?(dest)
         needslash="/"
       else
-        FileUtils.remove_entry(dest, true) if File.exists?(dest) && File.directory?(dest)
+        FileUtils.remove_entry(dest, true) if File.exist?(dest) && File.directory?(dest)
       end
       need_dotslash = Pathname.new(localpath).relative? ? "./" : ""
       rsyncout = bash_this("rsync -a -l --no-g --chmod=u=rwX,g=rX,Dg+s,o=r --delete #{self.rsync_excludes} #{need_dotslash}#{shell_escape(localpath)}#{needslash} #{shell_escape(dest)} 2>&1")
@@ -564,11 +563,11 @@ class DataProvider < ApplicationRecord
     return true if source == localpath
     needslash=""
     if File.directory?(source)
-      FileUtils.remove_entry(localpath, true) if File.exists?(localpath) && ! File.directory?(localpath)
+      FileUtils.remove_entry(localpath, true) if File.exist?(localpath) && ! File.directory?(localpath)
       Dir.mkdir(localpath) unless File.directory?(localpath)
       needslash="/"
     else
-      FileUtils.remove_entry(localpath, true) if File.exists?(localpath) && File.directory?(localpath)
+      FileUtils.remove_entry(localpath, true) if File.exist?(localpath) && File.directory?(localpath)
     end
     rsyncout = bash_this("rsync -a -l --no-g --chmod=u=rwX,g=rX,Dg+s,o=r --delete #{self.rsync_excludes} #{shell_escape(source)}#{needslash} #{shell_escape(localpath)} 2>&1")
     cb_error "Failed to rsync cache file '#{source}' to local file '#{localpath}';\nrsync reported: #{rsyncout}" unless rsyncout.blank?
@@ -714,7 +713,7 @@ class DataProvider < ApplicationRecord
     rr_allowed_syncing!("rename content on")
     return true if newname == userfile.name
     unless Userfile.is_legal_filename?(newname)
-      userfile.errors.add(:name, "contains illegal characters.")
+      userfile.errors.add(:name, I18n.t('activerecord.errors.models.data_provider.illegal_file_name'))
       return false
     end
     target_exists = self.userfiles
@@ -731,7 +730,7 @@ class DataProvider < ApplicationRecord
         userfile.save!
         true
       else
-        userfile.errors.add(:name, "could not be changed on data provider.")
+        userfile.errors.add(:name, I18n.t('activerecord.errors.models.data_provider.rename_failed'))
         false
       end
     end
@@ -949,7 +948,7 @@ class DataProvider < ApplicationRecord
     localpath = localpath.to_s # in case we get a Pathname
     cb_error "Error: provider #{self.name} is offline."                                   unless self.online?
     cb_error "Error: provider #{self.name} is read_only."                                 if     self.read_only?
-    cb_error "Error: file does not exist: '#{localpath}'."                                unless File.exists?(localpath)
+    cb_error "Error: file does not exist: '#{localpath}'."                                unless File.exist?(localpath)
     cb_error "Error: file #{userfile.name} is immutable."                                 if     userfile.immutable?
     cb_error "Error: incompatible directory '#{localpath}' given for a SingleFile."       if
         userfile.is_a?(SingleFile)     && File.directory?(localpath)
@@ -1076,6 +1075,20 @@ class DataProvider < ApplicationRecord
     nil
   end
 
+  # Loads the model file of every subclass. Zeitwerk loads classes on first use, so
+  # when eager loading is off (development, test) DataProvider.descendants only
+  # contains the classes used so far. Call this before relying on that list.
+  #
+  # Do not call this from an initializer: loading these classes queries the database,
+  # which breaks 'rake db:create'. Do not call it from an override of descendants
+  # either: Rails calls descendants while a class is being loaded, whenever
+  # it defines a callback, and the circular load raises a NameError.
+  def self.preload_subclasses
+    Dir.glob(Rails.root.join("app/models/*_data_provider.rb")).each do |model_file|
+      File.basename(model_file, ".rb").camelize.constantize
+    end
+  end
+
   # Returns the site this data provider belongs to.
   def site
     @site ||= self.user.site
@@ -1133,7 +1146,7 @@ class DataProvider < ApplicationRecord
   # This method can be overrided in subclasses.
   def owner_is_appropriate #:nodoc:
     return true if User.where(:id => self.user_id).first.is_a?(AdminUser)
-    self.errors.add(:user_id, 'must be an administrator')
+    self.errors.add(:user_id, I18n.t('activerecord.errors.models.data_provider.owner_must_be_admin'))
     return false
   end
 
@@ -1624,4 +1637,3 @@ class DataProvider < ApplicationRecord
   end
 
 end
-

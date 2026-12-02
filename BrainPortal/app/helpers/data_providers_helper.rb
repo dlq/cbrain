@@ -25,10 +25,25 @@ module DataProvidersHelper
 
   Revision_info=CbrainFileRevision[__FILE__] #:nodoc:
 
+  # Returns the DataProvider types that can be selected in the creation form,
+  # grouped by category, in the structure form.select renders as <optgroup>s:
+  #
+  #   [ [ "Category A", [ "SomeDataProvider", "OtherDataProvider" ] ], ... ]
+  #
+  # Classes whose pretty_category_name is nil are hidden.
+  def data_provider_type_choices
+    DataProvider.preload_subclasses
+    DataProvider.descendants
+      .select(&:pretty_category_name)
+      .group_by(&:pretty_category_name)
+      .map { |category, classes| [ category, classes.map(&:name).sort ] }
+      .sort_by(&:first)
+  end
+
   # This method reformats a long SSH key text so that it
   # is folded on several lines.
   def pretty_ssh_key(ssh_key)
-     return "(None)" if ssh_key.blank?
+     return t('none_parentheses') if ssh_key.blank?
      return ssh_key
      #pretty = ""
      #while ssh_key != ""
@@ -43,7 +58,7 @@ module DataProvidersHelper
   def overlay_data_providers_descriptions(data_providers = nil)
     all_descriptions = data_providers_descriptions(data_providers)
     link =
-       overlay_content_link("(info)", :enclosing_element => 'span') do
+       overlay_content_link(t('info_parentheses'), :enclosing_element => 'span') do
          all_descriptions.html_safe
        end
     link.html_safe
@@ -56,7 +71,7 @@ module DataProvidersHelper
       <<-"HTML"
         <strong>#{h(dp.name)}</strong>
         <br/>
-        <pre class="medium_paragraphs">#{dp.description.blank? ? "(No description)" : h(dp.description.strip)}</pre>
+        <pre class="medium_paragraphs">#{dp.description.blank? ? t('no_description_parentheses') : h(dp.description.strip)}</pre>
       HTML
     end
     all_descriptions = <<-"HTML"

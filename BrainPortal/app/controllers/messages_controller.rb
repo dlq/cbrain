@@ -92,28 +92,28 @@ class MessagesController < ApplicationController
     end
 
     if @message.header.blank?
-      @message.errors.add(:header, "cannot be left blank.")
+      @message.errors.add(:header, t('messages.errors.header_required'))
     end
 
     if @group_id.blank?
-      @message.errors.add(:base, "You need to specify the project whose members will receive this message.")
+      @message.errors.add(:base, t('messages.errors.project_required'))
     elsif @message.errors.empty?
       group = current_user.assignable_groups.find(@group_id)
       if group
         @message.send_me_to(group)
       else
-        @message.errors.add(:base, "Invalid project specified for message destination.")
+        @message.errors.add(:base, t('messages.errors.invalid_project'))
       end
     end
     prepare_messages
 
     respond_to do |format|
       if @message.errors.empty?
-        flash.now[:notice] = 'Message was successfully sent.'
+        flash.now[:notice] = t('messages.flash.sent')
         format.xml  { render :xml => @message, :status => :created, :location => @message }
         format.html { redirect_to :action => :index }
       else
-        format.xml  { render :xml => @message.errors, :status => :unprocessable_entity }
+        format.xml  { render :xml => @message.errors, :status => :unprocessable_content }
         format.html { render :action => :new  }
       end
     end
@@ -130,13 +130,13 @@ class MessagesController < ApplicationController
 
     # It seems we only support changing the read/unread attribute.
     respond_to do |format|
-      if @message.update_attributes(:read =>  params[:read])
+      if @message.update(:read =>  params[:read])
         format.xml  { head :ok }
         format.js   { head :ok }
       else
-        flash.now[:error] = "Problem updating message."
-        format.xml  { render :xml  => @message.errors, :status => :unprocessable_entity }
-        format.js   { render :json => @message.errors, :status => :unprocessable_entity }
+        flash.now[:error] = t('messages.flash.update_failed')
+        format.xml  { render :xml  => @message.errors, :status => :unprocessable_content }
+        format.js   { render :json => @message.errors, :status => :unprocessable_content }
       end
     end
   end
@@ -156,7 +156,7 @@ class MessagesController < ApplicationController
       message_item.destroy
     end
 
-    flash[:notice] = "#{view_pluralize(deleted_count, "item")} deleted.\n"
+    flash[:notice] = t('messages.flash.deleted', count: deleted_count)
     redirect_to :action => :index
   end
 

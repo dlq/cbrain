@@ -27,6 +27,17 @@
 # helper methods for checking various aspects of the current
 # session.
 class ApplicationController < ActionController::Base
+  # Only allow modern browsers supporting webp images, web push, badges, import maps, CSS nesting, and CSS :has.
+  # Same floors as Rails' :modern, except Opera: :modern pins it at 106, the
+  # desktop release built on Chromium 120. Opera for Android reports the same
+  # "OPR/" token on its own, lower numbering (102 was current in October
+  # 2026), so :modern rejects an up-to-date Opera mobile.
+  allow_browser versions: { safari: 17.2, chrome: 120, firefox: 121, opera: 100, ie: false }
+  
+  # Changes to the importmap will invalidate the etag for HTML responses
+  stale_when_importmap_changes
+
+  # CBRAIN Changes below
 
   Revision_info=CbrainFileRevision[__FILE__] #:nodoc:
 
@@ -46,6 +57,7 @@ class ApplicationController < ActionController::Base
 
   # These will be executed in order
   before_action :check_for_banned_ip
+  before_action :set_locale
   before_action :check_account_validity
   before_action :count_background_activities
   before_action :prepare_messages
@@ -70,6 +82,57 @@ class ApplicationController < ActionController::Base
   ########################################################################
 
   private
+
+  def supported_locale(locale) #:nodoc:
+    locale = locale.to_s.presence&.to_sym
+
+    if locale && I18n.available_locales.include?(locale)
+      return locale
+    else
+      nil
+    end
+  end
+
+  # Extract the locale from HTTP_ACCEPT_LANGUAGE
+  def extract_locale_from_request #:nodoc:
+    locale_from_cookies = supported_locale(cookies[:locale])
+
+    return locale_from_cookies if locale_from_cookies
+
+    http_request_languages = request.env['HTTP_ACCEPT_LANGUAGE']
+    return nil unless http_request_languages
+
+    http_request_languages = http_request_languages.scan(/^[a-z]{2}/).map{|l| l.to_sym }
+
+    # Return the 1st language in I18n availables locales
+    return http_request_languages.detect{|l| I18n.available_locales.include?(l) }
+  end
+
+  # Use the parameter from the URL if it exist
+  def set_locale
+    if api_request?
+      I18n.locale = I18n.default_locale
+      return true
+    end
+
+    locale_param        = supported_locale(params[:locale])
+
+    if locale_param
+      I18n.locale      = locale_param
+      cookies[:locale] = locale_param
+      if current_user && current_user.meta[:locale] != locale_param
+        current_user.meta[:locale] = locale_param
+        current_user.save
+      end
+      redirect_to url_for(request.query_parameters.except(:locale)) if request.get?
+      return
+    end
+
+    user_locale = current_user && current_user.meta[:locale]
+    I18n.locale = supported_locale(user_locale) ||
+                  extract_locale_from_request() ||
+                  I18n.default_locale
+  end
 
   # Re-compute the host and IP from the request (when not logged in, or changed)
   def adjust_remote_ip_and_host #:nodoc:
@@ -171,7 +234,7 @@ class ApplicationController < ActionController::Base
   def check_password_reset #:nodoc:
     if current_user.password_reset
       unless params[:controller] == "users" && (params[:action] == "change_password" || params[:action] == "update")
-        flash[:error] = "Please reset your password."
+        flash[:error] = t('application.flash.password_reset_required')
         redirect_to change_password_user_path(current_user)
         return false
       end
@@ -216,7 +279,8 @@ class ApplicationController < ActionController::Base
   def hostname_from_ip(ip) # :nodoc:
     return ip if ip.blank? || ip !~ /\A\d+\.\d+\.\d+\.\d+\z/
     host = Rails.cache.fetch("host_addr/#{ip}", expires_in: 24.hours) do
-      Socket.gethostbyaddr(ip.split(/\./).map(&:to_i).pack("CCCC")).try(:first) rescue ip
+      #Socket.gethostbyaddr(ip.split(/\./).map(&:to_i).pack("CCCC")).try(:first) rescue ip
+      Addrinfo.ip(ip).getnameinfo.first
     end
     host = ip if host.size < 2 # seen weird "." as a result of lookup
     host
@@ -325,11 +389,11 @@ class ApplicationController < ActionController::Base
         if mess.critical? || mess.display?
           @display_messages << mess
           unless mess.critical?
-            mess.update_attributes(:display  => false)
+            mess.update(:display  => false)
           end
         end
       else
-        mess.update_attributes(:read  => true)
+        mess.update(:read  => true)
       end
     end
   end
@@ -404,8 +468,8 @@ class ApplicationController < ActionController::Base
 
   # Messy utility, poking through layers. Tricky and brittle.
   def eval_in_controller(mycontroller, options={}, &block) #:nodoc:
-    cb_error "Controller is not a ApplicationController?" unless mycontroller < ApplicationController
-    cb_error "Block needed." unless block_given?
+    cb_error t('application.errors.not_application_controller') unless mycontroller < ApplicationController
+    cb_error t('application.errors.block_needed') unless block_given?
     context = mycontroller.new
     context.request = self.request
     if options.has_key?(:define_current_user)
@@ -432,7 +496,8 @@ begin
   Dir.chdir(File.join(Rails.root.to_s, "app", "models")) do
     Dir.glob("*.rb").each do |model|
       model.sub!(/.rb$/,"")
-      require_dependency "#{model}.rb" unless Object.const_defined? model.classify
+      #require_dependency "#{model}.rb" unless Object.const_defined? model.classify
+      require "#{model}.rb" unless Object.const_defined? model.classify
     end
   end
 rescue => error

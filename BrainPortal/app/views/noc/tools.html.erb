@@ -25,7 +25,7 @@
 -%>
 
 <% max_entries = 25 %>
-<% title "Top #{max_entries} Tools By #{@mode == 'cpu' ? 'CPU' : 'count'}" %>
+<% title(@mode == 'cpu' ? t('.titles.cpu', count: max_entries) : t('.titles.count', count: max_entries)) %>
 
 <head>
   <title><%= RemoteResource.current_resource.name.presence || "CBRAIN" %><%= yield :title %></title>
@@ -40,7 +40,7 @@
 <div class="daily">
 
 <h1>
-<%= image_tag("custom_logos/cbrain-large_white_alpha.png", :id => "header_logo") %>
+<%= image_tag("/images/custom_logos/cbrain-large_white_alpha.png", :id => "header_logo") %>
 <%= yield :title %>
 </h1>
 

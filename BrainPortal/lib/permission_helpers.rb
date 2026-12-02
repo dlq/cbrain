@@ -58,7 +58,7 @@ module PermissionHelpers
   # Helper method to render and error page. Will render public/<+status+>.html
   def access_error(status)
     respond_to do |format|
-      format.html  { render(:file => (Rails.root.to_s + '/public/' + status.to_s), :status  => status, :layout => false ) }
+      format.html  { render(:file => (Rails.root.to_s + '/public/' + status.to_s + '.html'), :status  => status, :layout => false ) }
       format.xml   { head status }
       format.json  { head status }
     end
@@ -69,7 +69,7 @@ module PermissionHelpers
     if BrainPortal.current_resource.portal_locked?
       flash.now[:error] ||= ""
       flash.now[:error] += "\n" unless flash.now[:error].blank?
-      flash.now[:error] += "This portal is currently locked for maintenance."
+      flash.now[:error] += I18n.t('application.flash.portal_locked_for_maintenance')
       message = BrainPortal.current_resource.meta[:portal_lock_message]
       flash.now[:error] += "\n#{message}" unless message.blank?
       unless current_user && current_user.has_role?(:admin_user)
