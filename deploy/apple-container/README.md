@@ -85,9 +85,10 @@ and worker cache into the new worker volume, and updates `LocalStorage` to
 use SSH. The provider keeps the same record and files. Its old cache status
 entries are cleared so each app can resync through SSH.
 
-This is a local development deployment. The upstream application uses Rails 5.0
-and Ruby 2.7, and the Ruby image requires Debian's Bullseye archive. Do not expose
-this deployment publicly. Budget approximately 7 GB RAM for the running services
+This is a local development deployment for CBRAIN v8, using Ruby 4.0.2
+and Rails 8.1 on Debian Bookworm. The Slurm profile retains Slurm 20.11
+from Debian Bullseye for compatibility with its existing accounting data and
+process-based job tracking. Do not expose this deployment publicly. Budget approximately 7 GB RAM for the running services
 plus the image builder during builds.
 
 The smoke check leaves its completed task and Diagnostics report in CBRAIN so

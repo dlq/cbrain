@@ -1,24 +1,22 @@
-FROM docker.io/library/ruby:2.7.8-bullseye
-RUN printf 'deb https://archive.debian.org/debian bullseye main\n' > /etc/apt/sources.list && apt-get -o Acquire::Check-Valid-Until=false update && apt-get install -y --no-install-recommends \
+FROM docker.io/library/ruby:4.0.2-bookworm
+RUN apt-get update && apt-get install -y --no-install-recommends \
     default-libmysqlclient-dev mariadb-client nodejs rsync openssh-client openssh-server \
-    python3-pip libffi-dev libsodium-dev supervisor curl procps && \
-    pip3 install --no-cache-dir boutiques && rm -rf /var/lib/apt/lists/*
-RUN gem install bundler -v 2.4.22 --no-document
+    python3-pip libffi-dev libsodium-dev supervisor curl procps iproute2 && \
+    pip3 install --break-system-packages --no-cache-dir boutiques && rm -rf /var/lib/apt/lists/*
 WORKDIR /opt/cbrain
 COPY BrainPortal/Gemfile BrainPortal/Gemfile
 COPY Bourreau/Gemfile Bourreau/Gemfile
-RUN cd BrainPortal && bundle _2.4.22_ install --jobs 4 && \
-    cd ../Bourreau && bundle _2.4.22_ install --jobs 4
-# CBRAIN checks SSH-forwarded UNIX sockets with ss.
-RUN apt-get -o Acquire::Check-Valid-Until=false update && apt-get install -y --no-install-recommends iproute2 && rm -rf /var/lib/apt/lists/*
+RUN cd BrainPortal && bundle install --jobs 4 && \
+    cd ../Bourreau && bundle install --jobs 4
 
 # Bourreau builds SIF images and the compute node executes them.
-# Use the portable EL8 ARM64 build for compatibility with Bullseye.
+# Keep Slurm 20.11 for the existing local accounting database and cgroup-free node.
 ARG CBRAIN_SLURM=0
 RUN if [ "$CBRAIN_SLURM" = 1 ]; then \
+      printf 'deb https://archive.debian.org/debian bullseye main\n' > /etc/apt/sources.list.d/slurm-bullseye.list && \
       apt-get -o Acquire::Check-Valid-Until=false update && \
       apt-get install -y --no-install-recommends \
-        munge slurm-client slurmctld slurmd slurmdbd cpio rpm2cpio && \
+        munge slurm-client/bullseye slurmctld/bullseye slurmd/bullseye slurmdbd/bullseye cpio rpm2cpio && \
       rpm=apptainer-1.5.5-1.el8.aarch64.rpm && \
       curl -fsSL --retry 3 -o /tmp/install-unprivileged.sh \
         https://raw.githubusercontent.com/apptainer/apptainer/v1.5.5/tools/install-unprivileged.sh && \
