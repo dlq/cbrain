@@ -34,17 +34,9 @@
 
   <div class="generalbox">
 
-    <p>
-      <%= f.label :message_type do %>
-        <%= t('.labels.dashboard') %><br>
-      <% end %>
-      <%= f.select :message_type, [
-         [ "CBRAIN",   "cbrain_dashboard"  ],
-         [ "NeuroHub", "neurohub_dashboard"],
-      ] %>
-    </p>
-
-    <% # group_id is not the attribute of the Message object %>
+    <%
+       # group_id is not the attribute of the Message object
+    %>
     <%= hidden_field_tag :group_id, current_user.own_group.id %>
 
     <p>

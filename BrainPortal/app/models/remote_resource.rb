@@ -52,12 +52,12 @@ class RemoteResource < ApplicationRecord
 
   cbrain_abstract_model! # objects of this class are not to be instanciated
 
-  serialize             :dp_ignore_patterns
+  serialize             :dp_ignore_patterns, :coder => YAML
 
   # These are the ActionMailer's delivery_method_options, and for the moment
   # can only be set by the admin using the Rails console; leaving them blank
   # means the mailers use whatever is configured in the Rails environment config.
-  serialize             :email_delivery_options
+  serialize             :email_delivery_options, :coder => YAML
 
   validates             :name,
                         :uniqueness        => true,
@@ -148,7 +148,8 @@ class RemoteResource < ApplicationRecord
   def self.current_resource_db_config(railsenv = nil)
     railsenv ||= (Rails.env || 'production')
     myconfigs  = ApplicationRecord.configurations
-    myconfig   = myconfigs[railsenv].dup
+    myconfig   = myconfigs.find_db_config(railsenv).configuration_hash.dup
+                 .transform_keys { |k| k.to_s }
     myconfig
   end
 
@@ -170,7 +171,7 @@ class RemoteResource < ApplicationRecord
 
     ig_pat = self.dp_ignore_patterns || [] # nil and [] are ok
     unless ig_pat.is_a?(Array)
-      errors.add(:dp_ignore_patterns,"is not an array.")
+      errors.add(:dp_ignore_patterns, I18n.t('activerecord.errors.models.remote_resource.ignore_patterns_not_array'))
       return false
     end
 
@@ -184,7 +185,7 @@ class RemoteResource < ApplicationRecord
         pattern =~ /\*\*/ ||
         pattern =~ /\// ||
         pattern !~ /\A[\w\-\.\+\=\@\%\&\:\,\~\*\?]+\z/ # very strict! other special characters can cause shell side-effects!
-        errors.add(:spaced_dp_ignore_patterns, "has unacceptable pattern: '#{pattern}'." )
+        errors.add(:spaced_dp_ignore_patterns, I18n.t('activerecord.errors.models.remote_resource.bad_ignore_pattern', :pattern => pattern))
         all_ok = false
       end
     end
@@ -195,11 +196,11 @@ class RemoteResource < ApplicationRecord
   # JumpHost config is optional, but if set, we need both the host and user
   def jumphost_config_is_valid
     return true if self.jumphost_host.blank? && self.jumphost_user.blank? && self.jumphost_port.blank? # most common sitch
-    self.errors.add(:jumphost_port, "cannot be present if no host and username are provided") if
+    self.errors.add(:jumphost_port, I18n.t('activerecord.errors.models.remote_resource.jumphost_port_without_host')) if
       self.jumphost_port.present? && (self.jumphost_host.blank? || self.jumphost_user.blank?)
-    self.errors.add(:jumphost_host, "is required if a username is provided") if
+    self.errors.add(:jumphost_host, I18n.t('activerecord.errors.models.remote_resource.jumphost_host_required')) if
       self.jumphost_host.blank? && self.jumphost_user.present?
-    self.errors.add(:jumphost_user, "is required if a host is provided") if
+    self.errors.add(:jumphost_user, I18n.t('activerecord.errors.models.remote_resource.jumphost_user_required')) if
       self.jumphost_user.blank? && self.jumphost_host.present?
     return (self.errors[:jumphost_host].empty? && self.errors[:jumphost_user].empty? && self.errors[:jumphost_port].empty?)
   end
@@ -214,7 +215,7 @@ class RemoteResource < ApplicationRecord
     return true if path.blank?  # We allow this even if it won't work, until the admin sets it.
 
     if path !~ /\A\//
-      errors.add(:dp_cache_dir, "must be an absolute path.")
+      errors.add(:dp_cache_dir, I18n.t('activerecord.errors.models.remote_resource.cache_dir_not_absolute'))
       return false
     end
 
@@ -226,11 +227,11 @@ class RemoteResource < ApplicationRecord
         :host                   => is_local ? Socket.gethostname : self.ssh_control_host,
         :for_remote_resource_id => self.id
       unless valid
-        errors.add(:dp_cache_dir," is invalid (does not exist, is unaccessible, contains data or is a system directory).")
+        errors.add(:dp_cache_dir, I18n.t('activerecord.errors.models.remote_resource.cache_dir_invalid'))
         return false
       end
     rescue => ex
-      errors.add(:dp_cache_dir," is invalid: #{ex.message}")
+      errors.add(:dp_cache_dir, I18n.t('activerecord.errors.models.remote_resource.cache_dir_error', :error => ex.message))
       return false
     end
 
@@ -619,7 +620,7 @@ class RemoteResource < ApplicationRecord
     cb_error "SSH public key only accessible for the current resource." unless self.id == self.class.current_resource.id
     return @ssh_public_key if @ssh_public_key
     home = CBRAIN::Rails_UserHome
-    if File.exists?("#{home}/.ssh/id_cbrain_ed25519.pub")
+    if File.exist?("#{home}/.ssh/id_cbrain_ed25519.pub")
       @ssh_public_key = File.read("#{home}/.ssh/id_cbrain_ed25519.pub") rescue ""
     else
       @ssh_public_key = ""
@@ -984,15 +985,11 @@ class RemoteResource < ApplicationRecord
        num_workers && num_workers >= 0 && num_workers < 21
 
     worker_name = "BacWorker"
-    baclogger = Log4r::Logger[worker_name]
-    unless baclogger
-      baclogger = Log4r::Logger.new(worker_name)
-      baclogger.add(Log4r::RollingFileOutputter.new('background_activity_outputter',
-                    :filename  => "#{Rails.root}/log/#{worker_name}.combined..log",
-                    :formatter => Log4r::PatternFormatter.new(:pattern => "%d %l %m"),
-                    :maxsize   => 1000000, :trunc => 600000))
-      baclogger.level = Log4r::INFO
+    baclogger = Logger.new("#{Rails.root}/log/#{worker_name}.combined.log", 100, 1000000)
+    baclogger.formatter = Proc.new do |severity, time, progname, msg|
+      sprintf("%s %s %s\n",time.strftime("%Y-%m-%d %H:%M:%S"),severity,msg)
     end
+    baclogger.level = :info
 
     WorkerPool.create_or_find_pool(BackgroundActivityWorker,
        num_workers, # number of instances

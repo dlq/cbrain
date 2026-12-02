@@ -185,9 +185,9 @@ class ToolConfigsController < ApplicationController
         next if env_name.blank? && env_val.blank?
         @tool_config.env_array << [ env_name, env_val ]
         if env_name !~ /\A[A-Z][A-Z0-9_]+\z/i
-          @tool_config.errors.add(:base, "Invalid environment variable name '#{env_name}'")
+          @tool_config.errors.add(:base, t('tool_configs.errors.invalid_env_name', :name => env_name))
         elsif env_val !~ /\S/
-          @tool_config.errors.add(:base, "Invalid blank variable value for '#{env_name}'")
+          @tool_config.errors.add(:base, t('tool_configs.errors.blank_env_value', :name => env_name))
         end
       end
     end
@@ -253,8 +253,8 @@ class ToolConfigsController < ApplicationController
         format.xml  { head     :ok                                   }
       else
         format.html { render :action => :show } # @tool_config.reload  ? or may be just bad fields?
-        format.json { render :json => @tool_config.errors, :status => :unprocessable_entity }
-        format.xml  { render :xml  => @tool_config.errors, :status => :unprocessable_entity }
+        format.json { render :json => @tool_config.errors, :status => :unprocessable_content }
+        format.xml  { render :xml  => @tool_config.errors, :status => :unprocessable_content }
       end
     end
   end
@@ -351,4 +351,3 @@ class ToolConfigsController < ApplicationController
   end
 
 end
-

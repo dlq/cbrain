@@ -37,7 +37,7 @@ class ToolConfig < ApplicationRecord
 
   Revision_info=CbrainFileRevision[__FILE__] #:nodoc:
 
-  serialize       :env_array
+  serialize       :env_array, :coder => YAML
 
   belongs_to      :bourreau, :optional => true     # can be nil; it means it applies to all bourreaux
   belongs_to      :tool, :optional => true         # can be nil; it means it applies to all tools
@@ -484,29 +484,29 @@ class ToolConfig < ApplicationRecord
     # Should only have one container_engine of particular type
     available_engine = ["Singularity","Docker"]
     if self.container_engine.present? && available_engine.exclude?(self.container_engine)
-      errors[:container_engine] = "is not valid"
+      errors.add(:container_engine, "is not valid")
     end
     # Should only have a containerhub_image_name or a container_image_userfile_id
     if self.containerhub_image_name.present? && self.container_image_userfile_id.present?
-      errors[:containerhub_image_name]     = "cannot be set when a container image Userfile ID is set"
-      errors[:container_image_userfile_id] = "cannot be set when a container hub name is set"
+      errors.add(:containerhub_image_name    , "cannot be set when a container image Userfile ID is set")
+      errors.add(:container_image_userfile_id, "cannot be set when a container hub name is set")
     end
     # A tool_config with a containerhub_image_name or a container_image_userfile_id should have a container_engine
     if (self.containerhub_image_name.present? || self.container_image_userfile_id.present?) && self.container_engine.blank?
-      errors[:container_engine] = "should be set when a container image name or a container userfile ID is set"
+      errors.add(:container_engine, "should be set when a container image name or a container userfile ID is set")
     end
     # A tool_config with a container_engine should have a containerhub_image_name or a container_image_userfile_id
     if self.container_engine.present? && ( self.containerhub_image_name.blank? && self.container_image_userfile_id.blank? )
-      errors[:container_engine] = "a container hub image name or a container image userfile ID should be set when the container engine is set"
+      errors.add(:container_engine, "a container hub image name or a container image userfile ID should be set when the container engine is set")
     end
 
     if self.container_engine.present? && self.container_engine == "Singularity"
       if self.container_index_location.present? && self.container_index_location !~ /\A[a-z0-9]+\:\/\/\z/i
-        errors[:container_index_location] = "is invalid for container engine Singularity. Should end in '://'."
+        errors.add(:container_index_location, "is invalid for container engine Singularity. Should end in '://'.")
       end
     elsif self.container_engine.present? && self.container_engine == "Docker"
       if self.container_index_location.present? && self.container_index_location !~ /\Adocker:\/\/\z|\A[a-z0-9]+([\-\.]{1}[a-z0-9]+)*\.[a-z]{2,6}\z/i
-        errors[:container_index_location] = "is invalid for container engine Docker. Should be a valid hostname."
+        errors.add(:container_index_location, "is invalid for container engine Docker. Should be a valid hostname.")
       end
     end
     return errors.empty?
@@ -548,48 +548,48 @@ class ToolConfig < ApplicationRecord
       when 'file' # full path specification for a local file, e.g. "file:/myfiles/c.sqs"
         if id_or_name !~ /^\/\S+\.(sqs|sqfs|squashfs)$/
           self.errors.add(:singularity_overlays_specs,
-            " contains invalid #{kind} named '#{id_or_name}'. It should be a full path that ends in .squashfs, .sqs or .sqfs")
+            I18n.t('activerecord.errors.models.tool_config.overlay_invalid_file', :kind => kind, :name => id_or_name))
         end
 
       when 'userfile' # db-registered file spec, e.g. "userfile:42"
         if id_or_name !~ /\A\d+\z/
           self.errors.add(:singularity_overlays_specs,
-            %{" contains invalid userfile id '#{id_or_name}'. The userfile id should be an integer number."}
+            I18n.t('activerecord.errors.models.tool_config.overlay_userfile_id_not_integer', :id => id_or_name)
           )
         else
           userfile = SingleFile.where(:id => id_or_name).first
         end
         if ! userfile
           self.errors.add(:singularity_overlays_specs,
-            %{" contains invalid userfile id '#{id_or_name}'. The file with id '#{id_or_name}' is not found."}
+            I18n.t('activerecord.errors.models.tool_config.overlay_userfile_not_found', :id => id_or_name)
           )
         elsif userfile.name.to_s !~ /\.(sqs|sqfs|squashfs)$/
           self.errors.add(:singularity_overlays_specs,
-          " contains invalid userfile with id '#{id_or_name}' and name '#{userfile.name}'. File name should end in .squashfs, .sqs or .sqfs")
+            I18n.t('activerecord.errors.models.tool_config.overlay_userfile_bad_name', :id => id_or_name, :name => userfile.name))
           # todo maybe or/and check file type?
         end
 
       when 'dp' # DataProvider specs: "dp:name" or "dp:ID"
         dp = DataProvider.where_id_or_name(id_or_name).first
         if !dp
-          self.errors.add(:singularity_overlays_specs, "contains invalid DP '#{id_or_name}' (no such DP)")
+          self.errors.add(:singularity_overlays_specs, I18n.t('activerecord.errors.models.tool_config.overlay_no_such_dp', :name => id_or_name))
         elsif ! dp.is_a?(SingSquashfsDataProvider)
-          self.errors.add(:singularity_overlays_specs, "DataProvider '#{id_or_name}' is not a SingSquashfsDataProvider")
+          self.errors.add(:singularity_overlays_specs, I18n.t('activerecord.errors.models.tool_config.overlay_not_squashfs_dp', :name => id_or_name))
         end
 
       when 'ext3capture' # ext3 filesystem as a basename with an initial size
         # The basename is limited to letters, digits, numbers and dashes; the =SIZE suffix must end with G or M
         if id_or_name !~ /\A\w[\w\.-]+=([1-9]\d*)[mg]\z/i
-          self.errors.add(:singularity_overlays_specs, "contains invalid ext3capture specification (must be like ext3capture:basename=1g or 2m etc)")
+          self.errors.add(:singularity_overlays_specs, I18n.t('activerecord.errors.models.tool_config.overlay_invalid_ext3capture'))
         end
 
       when 'bindmount' # this is for binding to container rather than overlays
         if id_or_name !~ /\A\/\w[\w\.\-\/]+:\/\w[\w\.\-\/]+(:ro)?\z/
-          self.errors.add(:singularity_overlays_specs, "contains invalid bindmount specification (must be like 'bindmount:/path/in/bourreau:/path/in/container' with or without a final ':ro') and free from special characters")
+          self.errors.add(:singularity_overlays_specs, I18n.t('activerecord.errors.models.tool_config.overlay_invalid_bindmount'))
         end
       else
         # Other errors
-        self.errors.add(:singularity_overlays_specs, "contains invalid specification '#{kind}:#{id_or_name}'")
+        self.errors.add(:singularity_overlays_specs, I18n.t('activerecord.errors.models.tool_config.overlay_invalid_spec', :spec => "#{kind}:#{id_or_name}"))
       end
     end
 
@@ -606,7 +606,7 @@ class ToolConfig < ApplicationRecord
     return if     self.new_record?
     return unless self.version_name_change
     return unless self.tool&.cbrain_task_class_name&.to_s&.match(/^BoutiquesTask::/)
-    self.errors.add(:version_name, 'cannot be changed because this is a Boutiques tool')
+    self.errors.add(:version_name, I18n.t('activerecord.errors.models.tool_config.version_name_locked'))
   end
 
 

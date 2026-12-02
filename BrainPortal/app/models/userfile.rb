@@ -56,8 +56,8 @@ class Userfile < ApplicationRecord
                           :filename_format => true
 
   # Callbacks specific to some DataProvider properties
-  before_create           :flat_dir_dp_name_uniqueness # this method is also used as a validator (see below)
-  validate                :flat_dir_dp_name_uniqueness # this method is also used as a before_create callback (see above)
+  before_create           :flat_dir_dp_name_uniqueness_throw
+  validate                :flat_dir_dp_name_uniqueness
   before_save             :browse_path_nullify
   validate                :validate_browse_path
 
@@ -287,7 +287,7 @@ class Userfile < ApplicationRecord
   # by +user+. Actually returns a ActiveRecord::Relation.
   def get_tags_for_user(user)
     user = User.find(user) unless user.is_a?(User)
-    self.tags.where(:user_id => user.id).or(self.tags.where(:user_id => User.admin.id, :group_id => Group.everyone.id, :name => [ 'QC_PASS', 'QC_FAIL', 'QC_UNKNOWN']))
+    self.tags.where('tags.user_id' => user.id)
   end
 
   # Set the tags associated with this file to those
@@ -868,21 +868,23 @@ class Userfile < ApplicationRecord
   # can be found, typically under the CBRAIN plugins directory. For a
   # model such as TextFile, it would map to a single directory:
   #
-  #   "/path/to/cbrain_plugins/installed-plugins/userfiles/text_file/views"
+  #   "userfiles/cbrain_plugins/text_file/views"
   #
   # If given a basename or relative path for a partial (without the leading
   # underscore), will return the path to that partial. E.g. with "abc/def"
   #
-  #   "/path/to/cbrain_plugins/installed-plugins/userfiles/text_file/views/abc/_def"
+  #   "userfiles/cbrain_plugins/text_file/views/abc/def"
   #
   # Returns a Pathname object.
   def self.view_path(partial_name=nil)
-    base = Pathname.new(CBRAIN::ViewsPlugins_Dir) + self.to_s.underscore
+    base = Pathname.new("userfiles/cbrain_plugins") + self.to_s.underscore
     return base if partial_name.to_s.blank?
     partial_name = Pathname.new(partial_name.to_s).cleanpath
     raise "View partial path outside of userfile plugin." if partial_name.absolute? || partial_name.to_s =~ /\A\.\./
-    base = base + partial_name.to_s.sub(/([^\/]+)\z/,'_\1')
-    base
+    base = base + partial_name.to_s #.sub(/([^\/]+)\z/,'_\1')
+    #return "#{base}.html.erb" if File.exist?("#{base}.html.erb")
+    #return "#{base}.html"     if File.exist?("#{base}.html")
+    base.to_s
   end
 
   # Returns the directory where some public assets (files) for the current model
@@ -904,12 +906,12 @@ class Userfile < ApplicationRecord
   # Otherwise, returns a Pathname object.
   def self.public_path(public_file=nil)
     base = Pathname.new("/cbrain_plugins/userfiles") + self.to_s.underscore
-    return base if public_file.to_s.blank?
+    return base.to_s if public_file.to_s.blank?
     public_file = Pathname.new(public_file.to_s).cleanpath
     raise "Public file path outside of userfile plugin." if public_file.absolute? || public_file.to_s =~ /\A\.\./
     base = base + public_file
-    return nil unless File.exists?((Rails.root + "public").to_s + base.to_s)
-    base
+    return nil unless File.exist?((Rails.root + "public").to_s + base.to_s)
+    base.to_s
   end
 
   # Add a viewer to the calling class.
@@ -1084,13 +1086,13 @@ class Userfile < ApplicationRecord
 
   def validate_associations #:nodoc:
     unless DataProvider.where( :id => self.data_provider_id ).exists?
-      errors.add(:data_provider, "does not exist")
+      errors.add(:data_provider, I18n.t('activerecord.errors.models.userfile.missing_association', :default => "does not exist"))
     end
     unless User.where( :id => self.user_id ).exists?
-      errors.add(:user, "does not exist")
+      errors.add(:user, I18n.t('activerecord.errors.models.userfile.missing_association', :default => "does not exist"))
     end
     unless Group.where( :id => self.group_id ).exists?
-      errors.add(:group, "does not exist")
+      errors.add(:group, I18n.t('activerecord.errors.models.userfile.missing_association', :default => "does not exist"))
     end
   end
 
@@ -1163,8 +1165,13 @@ class Userfile < ApplicationRecord
     )
     check_dup = check_dup.where(["id <> ?", self.id]) if self.id # if current file is registered, ignore that one
     return true unless check_dup.exists?
-    errors.add(:name, "already exists on data provider (and may belong to another user)")
+    errors.add(:name, I18n.t('activerecord.errors.models.userfile.name_conflict', :default => "already exists on data provider (and may belong to another user)"))
     false
+  end
+
+  def flat_dir_dp_name_uniqueness_throw #:nodoc:
+    throw :abort unless self.flat_dir_dp_name_uniqueness
+    true
   end
 
   # This method is used as a before_save callback.
@@ -1186,12 +1193,12 @@ class Userfile < ApplicationRecord
     return true if self.data_provider_id.blank? # no check to make
     return true if self.browse_path.nil?
     if ! self.data_provider.has_browse_path_capabilities? # it's not supposed to be set
-      self.errors.add(:browse_path, 'has a value when it should not')
+      self.errors.add(:browse_path, I18n.t('activerecord.errors.models.userfile.unexpected_browse_path', :default => 'has a value when it should not'))
       return false
     end
     cleaned = self.class.is_legal_browse_path?(self.browse_path)
     if ! cleaned
-      self.errors.add(:browse_path, 'is invalid')
+      self.errors.add(:browse_path, :invalid)
       return false
     end
     true
@@ -1220,7 +1227,8 @@ class Userfile < ApplicationRecord
         model = model_file.sub(/\.rb\z/,"").classify
         next if Object.const_defined? model # already loaded? Skip.
         #puts_blue "Loading Userfile subclass #{model} from #{model_file} ..."
-        require_dependency "#{CBRAIN::UserfilesPlugins_Dir}/#{model_file}"
+        #require_dependency "#{CBRAIN::UserfilesPlugins_Dir}/#{model_file}"
+        require "#{CBRAIN::UserfilesPlugins_Dir}/#{model_file}"
       end
     end
   end
