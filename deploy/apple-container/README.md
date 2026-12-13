@@ -134,3 +134,16 @@ container exec -e SLURM_CONF=/cluster/slurm.conf cbrain-slurm-bourreau sacct -X
 The node has two CPUs and a one-hour job limit. It uses Slurm's process-based
 tracking with cgroup enforcement disabled. Allow about 9 GB of memory for
 the running services.
+
+The compute container defaults to 2 GiB, with 1 GiB advertised to Slurm for
+jobs and 1 GiB reserved for the OS and Slurm daemons. To use an 8 GiB node,
+write `8G` to `.local/apple-container/slurm/node-memory`; a trailing newline
+is optional. The setting accepts positive whole numbers ending in `M` (MiB)
+or `G` (GiB), with a minimum of 2 GiB. Invalid values are rejected before
+starting the runtime or changing containers. An 8 GiB node advertises
+7,168 MiB to Slurm.
+
+The setting applies when creating the compute container. After changing it,
+let jobs finish and run `rebuild` with the Slurm profile selected to recreate
+the containers while preserving their named volumes and shared `cluster`
+directory. Increase the host RAM budget above accordingly.

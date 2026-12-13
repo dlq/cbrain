@@ -11,6 +11,8 @@ address=$(ip -4 -o addr show scope global | awk 'NR == 1 { sub(/\/.*/, "", $4); 
 install -d -o slurm -g slurm -m 755 /data/slurmctld
 mkdir -p /data/slurmd
 export SLURM_CONF=/cluster/slurm.conf
+real_memory=${CBRAIN_SLURM_REAL_MEMORY:-1024}
+[[ "$real_memory" =~ ^[1-9][0-9]*$ ]] || { echo 'Invalid Slurm RealMemory' >&2; exit 1; }
 cat > "$SLURM_CONF.tmp" <<CONF
 ClusterName=cbrain-local
 SlurmctldHost=$node($address)
@@ -29,7 +31,7 @@ SelectType=select/cons_tres
 SelectTypeParameters=CR_Core
 ReturnToService=2
 SlurmdParameters=config_overrides
-NodeName=$node NodeAddr=$address CPUs=2 RealMemory=1024 State=UNKNOWN
+NodeName=$node NodeAddr=$address CPUs=2 RealMemory=$real_memory State=UNKNOWN
 PartitionName=cbrain Nodes=$node Default=YES MaxTime=60 State=UP
 CONF
 chmod 644 "$SLURM_CONF.tmp"

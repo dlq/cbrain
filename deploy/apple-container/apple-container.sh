@@ -127,6 +127,28 @@ check_start_tools() {
   fi
 }
 
+read_node_memory() {
+  local setting=2G
+  if [ -f "$STATE/node-memory" ]; then setting=$(cat "$STATE/node-memory"); fi
+  node_memory_mb=$(python3 - "$setting" <<'PYTHON'
+import re
+import sys
+
+value = sys.argv[1].strip()
+match = re.fullmatch(r"([1-9][0-9]{0,12})([MG])", value)
+if not match:
+    sys.exit("Invalid node-memory: use a whole number such as 2048M or 8G (minimum 2 GiB).")
+memory_mb = int(match[1]) * (1024 if match[2] == "G" else 1)
+if not 2048 <= memory_mb <= (2**63 - 1) // (1024**2):
+    sys.exit("Invalid node-memory: must be at least 2 GiB and fit the container memory limit.")
+print(memory_mb)
+PYTHON
+  )
+  node_memory="${node_memory_mb}M"
+  # Reserve 1 GiB for the OS and Slurm daemons, as with the default 2 GiB node.
+  node_real_memory=$((node_memory_mb - 1024))
+}
+
 services=("$worker" "$app")
 if [ "$slurm" = 1 ]; then services+=("$node"); fi
 
@@ -182,7 +204,8 @@ SQL
     if exists "$node" && [ "$(container_env "$node" CBRAIN_DB_HOST)" != "$db_ip" ]; then
       remove_service "$node"
     fi
-    start_service "$node" /data --cpus 2 --memory 2G \
+    start_service "$node" /data --cpus 2 --memory "$node_memory" \
+      -e "CBRAIN_SLURM_REAL_MEMORY=$node_real_memory" \
       -e "CBRAIN_DB_HOST=$db_ip" -e "SLURM_DB_PASSWORD=$slurm_db_password" \
       -v "$STATE/cluster:/cluster" "$IMAGE" slurm-node
     wait_for "$node" 60 'Slurm node did not register' slurm_ready
@@ -250,6 +273,7 @@ case "${1:-up}" in
     ;;
   up|rebuild)
     check_start_tools
+    if [ "$slurm" = 1 ]; then read_node_memory; fi
     container system start
     prepare_state
     if [ "${1:-up}" = rebuild ]; then
