@@ -773,5 +773,29 @@ module CbrainClient
       end
       return data, status_code, headers
     end
+
+    # Compatibility aliases for the previous Swagger client.
+    alias_method :userfiles_change_provider_post, :post_userfiles_change_provider
+    alias_method :userfiles_change_provider_post_with_http_info, :post_userfiles_change_provider_with_http_info
+    alias_method :userfiles_compress_post, :post_userfiles_compress
+    alias_method :userfiles_compress_post_with_http_info, :post_userfiles_compress_with_http_info
+    alias_method :userfiles_delete_files_delete, :delete_userfiles_delete_files
+    alias_method :userfiles_delete_files_delete_with_http_info, :delete_userfiles_delete_files_with_http_info
+    alias_method :userfiles_download_post, :post_userfiles_download
+    alias_method :userfiles_download_post_with_http_info, :post_userfiles_download_with_http_info
+    alias_method :userfiles_get, :get_userfiles
+    alias_method :userfiles_get_with_http_info, :get_userfiles_with_http_info
+    alias_method :userfiles_id_content_get, :get_userfiles_id_content
+    alias_method :userfiles_id_content_get_with_http_info, :get_userfiles_id_content_with_http_info
+    alias_method :userfiles_id_get, :get_userfiles_id
+    alias_method :userfiles_id_get_with_http_info, :get_userfiles_id_with_http_info
+    alias_method :userfiles_id_put, :put_userfiles_id
+    alias_method :userfiles_id_put_with_http_info, :put_userfiles_id_with_http_info
+    alias_method :userfiles_post, :post_userfiles
+    alias_method :userfiles_post_with_http_info, :post_userfiles_with_http_info
+    alias_method :userfiles_sync_multiple_post, :post_userfiles_sync_multiple
+    alias_method :userfiles_sync_multiple_post_with_http_info, :post_userfiles_sync_multiple_with_http_info
+    alias_method :userfiles_uncompress_post, :post_userfiles_uncompress
+    alias_method :userfiles_uncompress_post_with_http_info, :post_userfiles_uncompress_with_http_info
   end
 end

@@ -763,4 +763,64 @@ class ToolConfigsApi
 
         return $statusCode >= $left && $statusCode <= $right;
     }
+
+    /** Compatibility alias for getToolConfigs(). */
+    public function toolConfigsGet($page = null, $per_page = null, string $contentType = self::contentTypes['getToolConfigs'][0])
+    {
+        return $this->getToolConfigs($page, $per_page, $contentType);
+    }
+
+    /** Compatibility alias for getToolConfigsWithHttpInfo(). */
+    public function toolConfigsGetWithHttpInfo($page = null, $per_page = null, string $contentType = self::contentTypes['getToolConfigs'][0])
+    {
+        return $this->getToolConfigsWithHttpInfo($page, $per_page, $contentType);
+    }
+
+    /** Compatibility alias for getToolConfigsAsync(). */
+    public function toolConfigsGetAsync($page = null, $per_page = null, string $contentType = self::contentTypes['getToolConfigs'][0])
+    {
+        return $this->getToolConfigsAsync($page, $per_page, $contentType);
+    }
+
+    /** Compatibility alias for getToolConfigsAsyncWithHttpInfo(). */
+    public function toolConfigsGetAsyncWithHttpInfo($page = null, $per_page = null, string $contentType = self::contentTypes['getToolConfigs'][0])
+    {
+        return $this->getToolConfigsAsyncWithHttpInfo($page, $per_page, $contentType);
+    }
+
+    /** Compatibility alias for getToolConfigsRequest(). */
+    protected function toolConfigsGetRequest($page = null, $per_page = null, string $contentType = self::contentTypes['getToolConfigs'][0])
+    {
+        return $this->getToolConfigsRequest($page, $per_page, $contentType);
+    }
+
+    /** Compatibility alias for getToolConfigsId(). */
+    public function toolConfigsIdGet($id, string $contentType = self::contentTypes['getToolConfigsId'][0])
+    {
+        return $this->getToolConfigsId($id, $contentType);
+    }
+
+    /** Compatibility alias for getToolConfigsIdWithHttpInfo(). */
+    public function toolConfigsIdGetWithHttpInfo($id, string $contentType = self::contentTypes['getToolConfigsId'][0])
+    {
+        return $this->getToolConfigsIdWithHttpInfo($id, $contentType);
+    }
+
+    /** Compatibility alias for getToolConfigsIdAsync(). */
+    public function toolConfigsIdGetAsync($id, string $contentType = self::contentTypes['getToolConfigsId'][0])
+    {
+        return $this->getToolConfigsIdAsync($id, $contentType);
+    }
+
+    /** Compatibility alias for getToolConfigsIdAsyncWithHttpInfo(). */
+    public function toolConfigsIdGetAsyncWithHttpInfo($id, string $contentType = self::contentTypes['getToolConfigsId'][0])
+    {
+        return $this->getToolConfigsIdAsyncWithHttpInfo($id, $contentType);
+    }
+
+    /** Compatibility alias for getToolConfigsIdRequest(). */
+    protected function toolConfigsIdGetRequest($id, string $contentType = self::contentTypes['getToolConfigsId'][0])
+    {
+        return $this->getToolConfigsIdRequest($id, $contentType);
+    }
 }

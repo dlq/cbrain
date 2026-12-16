@@ -1744,4 +1744,154 @@ class TagsApi
 
         return $statusCode >= $left && $statusCode <= $right;
     }
+
+    /** Compatibility alias for listTags(). */
+    public function tagsGet(string $contentType = self::contentTypes['listTags'][0])
+    {
+        return $this->listTags($contentType);
+    }
+
+    /** Compatibility alias for listTagsWithHttpInfo(). */
+    public function tagsGetWithHttpInfo(string $contentType = self::contentTypes['listTags'][0])
+    {
+        return $this->listTagsWithHttpInfo($contentType);
+    }
+
+    /** Compatibility alias for listTagsAsync(). */
+    public function tagsGetAsync(string $contentType = self::contentTypes['listTags'][0])
+    {
+        return $this->listTagsAsync($contentType);
+    }
+
+    /** Compatibility alias for listTagsAsyncWithHttpInfo(). */
+    public function tagsGetAsyncWithHttpInfo(string $contentType = self::contentTypes['listTags'][0])
+    {
+        return $this->listTagsAsyncWithHttpInfo($contentType);
+    }
+
+    /** Compatibility alias for listTagsRequest(). */
+    protected function tagsGetRequest(string $contentType = self::contentTypes['listTags'][0])
+    {
+        return $this->listTagsRequest($contentType);
+    }
+
+    /** Compatibility alias for deleteTag(). */
+    public function tagsIdDelete($id, string $contentType = self::contentTypes['deleteTag'][0])
+    {
+        return $this->deleteTag($id, $contentType);
+    }
+
+    /** Compatibility alias for deleteTagWithHttpInfo(). */
+    public function tagsIdDeleteWithHttpInfo($id, string $contentType = self::contentTypes['deleteTag'][0])
+    {
+        return $this->deleteTagWithHttpInfo($id, $contentType);
+    }
+
+    /** Compatibility alias for deleteTagAsync(). */
+    public function tagsIdDeleteAsync($id, string $contentType = self::contentTypes['deleteTag'][0])
+    {
+        return $this->deleteTagAsync($id, $contentType);
+    }
+
+    /** Compatibility alias for deleteTagAsyncWithHttpInfo(). */
+    public function tagsIdDeleteAsyncWithHttpInfo($id, string $contentType = self::contentTypes['deleteTag'][0])
+    {
+        return $this->deleteTagAsyncWithHttpInfo($id, $contentType);
+    }
+
+    /** Compatibility alias for deleteTagRequest(). */
+    protected function tagsIdDeleteRequest($id, string $contentType = self::contentTypes['deleteTag'][0])
+    {
+        return $this->deleteTagRequest($id, $contentType);
+    }
+
+    /** Compatibility alias for getTag(). */
+    public function tagsIdGet($id, string $contentType = self::contentTypes['getTag'][0])
+    {
+        return $this->getTag($id, $contentType);
+    }
+
+    /** Compatibility alias for getTagWithHttpInfo(). */
+    public function tagsIdGetWithHttpInfo($id, string $contentType = self::contentTypes['getTag'][0])
+    {
+        return $this->getTagWithHttpInfo($id, $contentType);
+    }
+
+    /** Compatibility alias for getTagAsync(). */
+    public function tagsIdGetAsync($id, string $contentType = self::contentTypes['getTag'][0])
+    {
+        return $this->getTagAsync($id, $contentType);
+    }
+
+    /** Compatibility alias for getTagAsyncWithHttpInfo(). */
+    public function tagsIdGetAsyncWithHttpInfo($id, string $contentType = self::contentTypes['getTag'][0])
+    {
+        return $this->getTagAsyncWithHttpInfo($id, $contentType);
+    }
+
+    /** Compatibility alias for getTagRequest(). */
+    protected function tagsIdGetRequest($id, string $contentType = self::contentTypes['getTag'][0])
+    {
+        return $this->getTagRequest($id, $contentType);
+    }
+
+    /** Compatibility alias for updateTagPut(). */
+    public function tagsIdPut($id, $tag_mod_req, string $contentType = self::contentTypes['updateTagPut'][0])
+    {
+        return $this->updateTagPut($id, $tag_mod_req, $contentType);
+    }
+
+    /** Compatibility alias for updateTagPutWithHttpInfo(). */
+    public function tagsIdPutWithHttpInfo($id, $tag_mod_req, string $contentType = self::contentTypes['updateTagPut'][0])
+    {
+        return $this->updateTagPutWithHttpInfo($id, $tag_mod_req, $contentType);
+    }
+
+    /** Compatibility alias for updateTagPutAsync(). */
+    public function tagsIdPutAsync($id, $tag_mod_req, string $contentType = self::contentTypes['updateTagPut'][0])
+    {
+        return $this->updateTagPutAsync($id, $tag_mod_req, $contentType);
+    }
+
+    /** Compatibility alias for updateTagPutAsyncWithHttpInfo(). */
+    public function tagsIdPutAsyncWithHttpInfo($id, $tag_mod_req, string $contentType = self::contentTypes['updateTagPut'][0])
+    {
+        return $this->updateTagPutAsyncWithHttpInfo($id, $tag_mod_req, $contentType);
+    }
+
+    /** Compatibility alias for updateTagPutRequest(). */
+    protected function tagsIdPutRequest($id, $tag_mod_req, string $contentType = self::contentTypes['updateTagPut'][0])
+    {
+        return $this->updateTagPutRequest($id, $tag_mod_req, $contentType);
+    }
+
+    /** Compatibility alias for createTag(). */
+    public function tagsPost($tag_mod_req, string $contentType = self::contentTypes['createTag'][0])
+    {
+        return $this->createTag($tag_mod_req, $contentType);
+    }
+
+    /** Compatibility alias for createTagWithHttpInfo(). */
+    public function tagsPostWithHttpInfo($tag_mod_req, string $contentType = self::contentTypes['createTag'][0])
+    {
+        return $this->createTagWithHttpInfo($tag_mod_req, $contentType);
+    }
+
+    /** Compatibility alias for createTagAsync(). */
+    public function tagsPostAsync($tag_mod_req, string $contentType = self::contentTypes['createTag'][0])
+    {
+        return $this->createTagAsync($tag_mod_req, $contentType);
+    }
+
+    /** Compatibility alias for createTagAsyncWithHttpInfo(). */
+    public function tagsPostAsyncWithHttpInfo($tag_mod_req, string $contentType = self::contentTypes['createTag'][0])
+    {
+        return $this->createTagAsyncWithHttpInfo($tag_mod_req, $contentType);
+    }
+
+    /** Compatibility alias for createTagRequest(). */
+    protected function tagsPostRequest($tag_mod_req, string $contentType = self::contentTypes['createTag'][0])
+    {
+        return $this->createTagRequest($tag_mod_req, $contentType);
+    }
 }

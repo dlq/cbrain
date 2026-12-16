@@ -144,5 +144,11 @@ module CbrainClient
       end
       return data, status_code, headers
     end
+
+    # Compatibility aliases for the previous Swagger client.
+    alias_method :bourreaux_get, :get_bourreaux
+    alias_method :bourreaux_get_with_http_info, :get_bourreaux_with_http_info
+    alias_method :bourreaux_id_get, :get_bourreaux_id
+    alias_method :bourreaux_id_get_with_http_info, :get_bourreaux_id_with_http_info
   end
 end

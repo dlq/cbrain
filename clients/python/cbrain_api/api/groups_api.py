@@ -24,6 +24,7 @@ from cbrain_api.models.group_mod_req import GroupModReq
 from cbrain_api.models.group_mod_req_group import GroupModReqGroup
 
 from cbrain_api.api_client import ApiClient, RequestSerialized
+from cbrain_api._legacy import legacy_alias, unwrap_group
 from cbrain_api.api_response import ApiResponse
 from cbrain_api.rest import RESTResponseType
 
@@ -1417,4 +1418,14 @@ class GroupsApi:
             _request_auth=_request_auth
         )
 
-
+    # Compatibility aliases for the previous Swagger client.
+    groups_get = legacy_alias(get_groups)
+    groups_get_with_http_info = legacy_alias(get_groups_with_http_info, with_http_info=True)
+    groups_id_delete = legacy_alias(delete_groups_id)
+    groups_id_delete_with_http_info = legacy_alias(delete_groups_id_with_http_info, with_http_info=True)
+    groups_id_get = legacy_alias(get_groups_id)
+    groups_id_get_with_http_info = legacy_alias(get_groups_id_with_http_info, with_http_info=True)
+    groups_id_put = legacy_alias(put_groups_id, argument=(1, 'group_mod_req', 'group', unwrap_group))
+    groups_id_put_with_http_info = legacy_alias(put_groups_id_with_http_info, argument=(1, 'group_mod_req', 'group', unwrap_group), with_http_info=True)
+    groups_post = legacy_alias(post_groups)
+    groups_post_with_http_info = legacy_alias(post_groups_with_http_info, with_http_info=True)

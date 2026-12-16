@@ -181,6 +181,7 @@ class ApiClient:
         # header parameters
         header_params = header_params or {}
         header_params.update(self.default_headers)
+        header_params.setdefault('Accept', 'application/json')
         if self.cookie:
             header_params['Cookie'] = self.cookie
         if header_params:

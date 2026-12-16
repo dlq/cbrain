@@ -24,6 +24,7 @@ from cbrain_api.models.user_mod_req import UserModReq
 from cbrain_api.models.user_with_public_key import UserWithPublicKey
 
 from cbrain_api.api_client import ApiClient, RequestSerialized
+from cbrain_api._legacy import legacy_alias
 from cbrain_api.api_response import ApiResponse
 from cbrain_api.rest import RESTResponseType
 
@@ -1441,4 +1442,14 @@ class UsersApi:
             _request_auth=_request_auth
         )
 
-
+    # Compatibility aliases for the previous Swagger client.
+    users_get = legacy_alias(get_users)
+    users_get_with_http_info = legacy_alias(get_users_with_http_info, with_http_info=True)
+    users_id_delete = legacy_alias(delete_users_id)
+    users_id_delete_with_http_info = legacy_alias(delete_users_id_with_http_info, with_http_info=True)
+    users_id_get = legacy_alias(get_users_id)
+    users_id_get_with_http_info = legacy_alias(get_users_id_with_http_info, with_http_info=True)
+    users_id_patch = legacy_alias(patch_users_id)
+    users_id_patch_with_http_info = legacy_alias(patch_users_id_with_http_info, with_http_info=True)
+    users_post = legacy_alias(post_users)
+    users_post_with_http_info = legacy_alias(post_users_with_http_info, with_http_info=True)

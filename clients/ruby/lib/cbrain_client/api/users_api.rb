@@ -347,5 +347,17 @@ module CbrainClient
       end
       return data, status_code, headers
     end
+
+    # Compatibility aliases for the previous Swagger client.
+    alias_method :users_get, :get_users
+    alias_method :users_get_with_http_info, :get_users_with_http_info
+    alias_method :users_id_delete, :delete_users_id
+    alias_method :users_id_delete_with_http_info, :delete_users_id_with_http_info
+    alias_method :users_id_get, :get_users_id
+    alias_method :users_id_get_with_http_info, :get_users_id_with_http_info
+    alias_method :users_id_patch, :patch_users_id
+    alias_method :users_id_patch_with_http_info, :patch_users_id_with_http_info
+    alias_method :users_post, :post_users
+    alias_method :users_post_with_http_info, :post_users_with_http_info
   end
 end

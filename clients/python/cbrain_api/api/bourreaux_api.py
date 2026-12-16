@@ -22,6 +22,7 @@ from typing_extensions import Annotated
 from cbrain_api.models.bourreau import Bourreau
 
 from cbrain_api.api_client import ApiClient, RequestSerialized
+from cbrain_api._legacy import legacy_alias
 from cbrain_api.api_response import ApiResponse
 from cbrain_api.rest import RESTResponseType
 
@@ -587,4 +588,8 @@ class BourreauxApi:
             _request_auth=_request_auth
         )
 
-
+    # Compatibility aliases for the previous Swagger client.
+    bourreaux_get = legacy_alias(get_bourreaux)
+    bourreaux_get_with_http_info = legacy_alias(get_bourreaux_with_http_info, with_http_info=True)
+    bourreaux_id_get = legacy_alias(get_bourreaux_id)
+    bourreaux_id_get_with_http_info = legacy_alias(get_bourreaux_id_with_http_info, with_http_info=True)

@@ -763,4 +763,64 @@ class BourreauxApi
 
         return $statusCode >= $left && $statusCode <= $right;
     }
+
+    /** Compatibility alias for getBourreaux(). */
+    public function bourreauxGet($page = null, $per_page = null, string $contentType = self::contentTypes['getBourreaux'][0])
+    {
+        return $this->getBourreaux($page, $per_page, $contentType);
+    }
+
+    /** Compatibility alias for getBourreauxWithHttpInfo(). */
+    public function bourreauxGetWithHttpInfo($page = null, $per_page = null, string $contentType = self::contentTypes['getBourreaux'][0])
+    {
+        return $this->getBourreauxWithHttpInfo($page, $per_page, $contentType);
+    }
+
+    /** Compatibility alias for getBourreauxAsync(). */
+    public function bourreauxGetAsync($page = null, $per_page = null, string $contentType = self::contentTypes['getBourreaux'][0])
+    {
+        return $this->getBourreauxAsync($page, $per_page, $contentType);
+    }
+
+    /** Compatibility alias for getBourreauxAsyncWithHttpInfo(). */
+    public function bourreauxGetAsyncWithHttpInfo($page = null, $per_page = null, string $contentType = self::contentTypes['getBourreaux'][0])
+    {
+        return $this->getBourreauxAsyncWithHttpInfo($page, $per_page, $contentType);
+    }
+
+    /** Compatibility alias for getBourreauxRequest(). */
+    protected function bourreauxGetRequest($page = null, $per_page = null, string $contentType = self::contentTypes['getBourreaux'][0])
+    {
+        return $this->getBourreauxRequest($page, $per_page, $contentType);
+    }
+
+    /** Compatibility alias for getBourreauxId(). */
+    public function bourreauxIdGet($id, string $contentType = self::contentTypes['getBourreauxId'][0])
+    {
+        return $this->getBourreauxId($id, $contentType);
+    }
+
+    /** Compatibility alias for getBourreauxIdWithHttpInfo(). */
+    public function bourreauxIdGetWithHttpInfo($id, string $contentType = self::contentTypes['getBourreauxId'][0])
+    {
+        return $this->getBourreauxIdWithHttpInfo($id, $contentType);
+    }
+
+    /** Compatibility alias for getBourreauxIdAsync(). */
+    public function bourreauxIdGetAsync($id, string $contentType = self::contentTypes['getBourreauxId'][0])
+    {
+        return $this->getBourreauxIdAsync($id, $contentType);
+    }
+
+    /** Compatibility alias for getBourreauxIdAsyncWithHttpInfo(). */
+    public function bourreauxIdGetAsyncWithHttpInfo($id, string $contentType = self::contentTypes['getBourreauxId'][0])
+    {
+        return $this->getBourreauxIdAsyncWithHttpInfo($id, $contentType);
+    }
+
+    /** Compatibility alias for getBourreauxIdRequest(). */
+    protected function bourreauxIdGetRequest($id, string $contentType = self::contentTypes['getBourreauxId'][0])
+    {
+        return $this->getBourreauxIdRequest($id, $contentType);
+    }
 }

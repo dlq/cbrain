@@ -21,6 +21,7 @@ from typing_extensions import Annotated
 from cbrain_api.models.session_info import SessionInfo
 
 from cbrain_api.api_client import ApiClient, RequestSerialized
+from cbrain_api._legacy import legacy_alias
 from cbrain_api.api_response import ApiResponse
 from cbrain_api.rest import RESTResponseType
 
@@ -821,4 +822,10 @@ class SessionsApi:
             _request_auth=_request_auth
         )
 
-
+    # Compatibility aliases for the previous Swagger client.
+    session_delete = legacy_alias(delete_session)
+    session_delete_with_http_info = legacy_alias(delete_session_with_http_info, with_http_info=True)
+    session_get = legacy_alias(get_session)
+    session_get_with_http_info = legacy_alias(get_session_with_http_info, with_http_info=True)
+    session_post = legacy_alias(post_session)
+    session_post_with_http_info = legacy_alias(post_session_with_http_info, with_http_info=True)

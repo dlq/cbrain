@@ -492,5 +492,21 @@ module CbrainClient
       end
       return data, status_code, headers
     end
+
+    # Compatibility aliases for the previous Swagger client.
+    alias_method :data_providers_get, :get_data_providers
+    alias_method :data_providers_get_with_http_info, :get_data_providers_with_http_info
+    alias_method :data_providers_id_browse_get, :get_data_providers_id_browse
+    alias_method :data_providers_id_browse_get_with_http_info, :get_data_providers_id_browse_with_http_info
+    alias_method :data_providers_id_delete_post, :post_data_providers_id_delete
+    alias_method :data_providers_id_delete_post_with_http_info, :post_data_providers_id_delete_with_http_info
+    alias_method :data_providers_id_get, :get_data_providers_id
+    alias_method :data_providers_id_get_with_http_info, :get_data_providers_id_with_http_info
+    alias_method :data_providers_id_is_alive_get, :get_data_providers_id_is_alive
+    alias_method :data_providers_id_is_alive_get_with_http_info, :get_data_providers_id_is_alive_with_http_info
+    alias_method :data_providers_id_register_post, :post_data_providers_id_register
+    alias_method :data_providers_id_register_post_with_http_info, :post_data_providers_id_register_with_http_info
+    alias_method :data_providers_id_unregister_post, :post_data_providers_id_unregister
+    alias_method :data_providers_id_unregister_post_with_http_info, :post_data_providers_id_unregister_with_http_info
   end
 end

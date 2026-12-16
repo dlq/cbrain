@@ -10,9 +10,7 @@ def client(auth = {})
   config.host += ":#{url.port}" if url.port != url.default_port
   config.base_path = url.path
   config.api_key = auth
-  CbrainClient::ApiClient.new(config).tap do |api_client|
-    api_client.default_headers["Accept"] = "application/json"
-  end
+  CbrainClient::ApiClient.new(config)
 end
 
 anonymous = client
@@ -43,3 +41,23 @@ ensure
 end
 
 puts "Ruby client smoke test passed"
+
+# Exercise the method names and tag wrapper used by the previous gem.
+login = CbrainClient::SessionsApi.new(client).session_post(
+  ENV.fetch("CBRAIN_LOGIN"), ENV.fetch("CBRAIN_PASSWORD")
+)
+legacy = client("cbrain_api_token" => login.cbrain_api_token)
+tags = CbrainClient::TagsApi.new(legacy)
+name = "legacy-ruby-#{SecureRandom.hex(6)}"
+tag = tags.tags_post(CbrainClient::TagModReq.new(tag: CbrainClient::Tag.new(name: name)))
+begin
+  found, status, = tags.tags_id_get_with_http_info(tag.id)
+  raise "Compatibility alias did not return the created tag" unless status == 200 && found.name == name
+  raise "Compatibility list alias did not return the created tag" unless tags.tags_get.any? { |entry| entry.id == tag.id }
+ensure
+  tags.tags_id_delete(tag.id)
+  _, status, = CbrainClient::SessionsApi.new(legacy).session_delete_with_http_info
+  raise "Compatibility logout did not return 200" unless status == 200
+end
+
+puts "Ruby compatibility aliases passed"

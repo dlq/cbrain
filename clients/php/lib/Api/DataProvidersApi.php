@@ -2225,4 +2225,214 @@ class DataProvidersApi
 
         return $statusCode >= $left && $statusCode <= $right;
     }
+
+    /** Compatibility alias for getDataProviders(). */
+    public function dataProvidersGet($page = null, $per_page = null, string $contentType = self::contentTypes['getDataProviders'][0])
+    {
+        return $this->getDataProviders($page, $per_page, $contentType);
+    }
+
+    /** Compatibility alias for getDataProvidersWithHttpInfo(). */
+    public function dataProvidersGetWithHttpInfo($page = null, $per_page = null, string $contentType = self::contentTypes['getDataProviders'][0])
+    {
+        return $this->getDataProvidersWithHttpInfo($page, $per_page, $contentType);
+    }
+
+    /** Compatibility alias for getDataProvidersAsync(). */
+    public function dataProvidersGetAsync($page = null, $per_page = null, string $contentType = self::contentTypes['getDataProviders'][0])
+    {
+        return $this->getDataProvidersAsync($page, $per_page, $contentType);
+    }
+
+    /** Compatibility alias for getDataProvidersAsyncWithHttpInfo(). */
+    public function dataProvidersGetAsyncWithHttpInfo($page = null, $per_page = null, string $contentType = self::contentTypes['getDataProviders'][0])
+    {
+        return $this->getDataProvidersAsyncWithHttpInfo($page, $per_page, $contentType);
+    }
+
+    /** Compatibility alias for getDataProvidersRequest(). */
+    protected function dataProvidersGetRequest($page = null, $per_page = null, string $contentType = self::contentTypes['getDataProviders'][0])
+    {
+        return $this->getDataProvidersRequest($page, $per_page, $contentType);
+    }
+
+    /** Compatibility alias for getDataProvidersIdBrowse(). */
+    public function dataProvidersIdBrowseGet($id, string $contentType = self::contentTypes['getDataProvidersIdBrowse'][0])
+    {
+        return $this->getDataProvidersIdBrowse($id, $contentType);
+    }
+
+    /** Compatibility alias for getDataProvidersIdBrowseWithHttpInfo(). */
+    public function dataProvidersIdBrowseGetWithHttpInfo($id, string $contentType = self::contentTypes['getDataProvidersIdBrowse'][0])
+    {
+        return $this->getDataProvidersIdBrowseWithHttpInfo($id, $contentType);
+    }
+
+    /** Compatibility alias for getDataProvidersIdBrowseAsync(). */
+    public function dataProvidersIdBrowseGetAsync($id, string $contentType = self::contentTypes['getDataProvidersIdBrowse'][0])
+    {
+        return $this->getDataProvidersIdBrowseAsync($id, $contentType);
+    }
+
+    /** Compatibility alias for getDataProvidersIdBrowseAsyncWithHttpInfo(). */
+    public function dataProvidersIdBrowseGetAsyncWithHttpInfo($id, string $contentType = self::contentTypes['getDataProvidersIdBrowse'][0])
+    {
+        return $this->getDataProvidersIdBrowseAsyncWithHttpInfo($id, $contentType);
+    }
+
+    /** Compatibility alias for getDataProvidersIdBrowseRequest(). */
+    protected function dataProvidersIdBrowseGetRequest($id, string $contentType = self::contentTypes['getDataProvidersIdBrowse'][0])
+    {
+        return $this->getDataProvidersIdBrowseRequest($id, $contentType);
+    }
+
+    /** Compatibility alias for postDataProvidersIdDelete(). */
+    public function dataProvidersIdDeletePost($id, $multi_registration_mod_req, string $contentType = self::contentTypes['postDataProvidersIdDelete'][0])
+    {
+        return $this->postDataProvidersIdDelete($id, $multi_registration_mod_req, $contentType);
+    }
+
+    /** Compatibility alias for postDataProvidersIdDeleteWithHttpInfo(). */
+    public function dataProvidersIdDeletePostWithHttpInfo($id, $multi_registration_mod_req, string $contentType = self::contentTypes['postDataProvidersIdDelete'][0])
+    {
+        return $this->postDataProvidersIdDeleteWithHttpInfo($id, $multi_registration_mod_req, $contentType);
+    }
+
+    /** Compatibility alias for postDataProvidersIdDeleteAsync(). */
+    public function dataProvidersIdDeletePostAsync($id, $multi_registration_mod_req, string $contentType = self::contentTypes['postDataProvidersIdDelete'][0])
+    {
+        return $this->postDataProvidersIdDeleteAsync($id, $multi_registration_mod_req, $contentType);
+    }
+
+    /** Compatibility alias for postDataProvidersIdDeleteAsyncWithHttpInfo(). */
+    public function dataProvidersIdDeletePostAsyncWithHttpInfo($id, $multi_registration_mod_req, string $contentType = self::contentTypes['postDataProvidersIdDelete'][0])
+    {
+        return $this->postDataProvidersIdDeleteAsyncWithHttpInfo($id, $multi_registration_mod_req, $contentType);
+    }
+
+    /** Compatibility alias for postDataProvidersIdDeleteRequest(). */
+    protected function dataProvidersIdDeletePostRequest($id, $multi_registration_mod_req, string $contentType = self::contentTypes['postDataProvidersIdDelete'][0])
+    {
+        return $this->postDataProvidersIdDeleteRequest($id, $multi_registration_mod_req, $contentType);
+    }
+
+    /** Compatibility alias for getDataProvidersId(). */
+    public function dataProvidersIdGet($id, string $contentType = self::contentTypes['getDataProvidersId'][0])
+    {
+        return $this->getDataProvidersId($id, $contentType);
+    }
+
+    /** Compatibility alias for getDataProvidersIdWithHttpInfo(). */
+    public function dataProvidersIdGetWithHttpInfo($id, string $contentType = self::contentTypes['getDataProvidersId'][0])
+    {
+        return $this->getDataProvidersIdWithHttpInfo($id, $contentType);
+    }
+
+    /** Compatibility alias for getDataProvidersIdAsync(). */
+    public function dataProvidersIdGetAsync($id, string $contentType = self::contentTypes['getDataProvidersId'][0])
+    {
+        return $this->getDataProvidersIdAsync($id, $contentType);
+    }
+
+    /** Compatibility alias for getDataProvidersIdAsyncWithHttpInfo(). */
+    public function dataProvidersIdGetAsyncWithHttpInfo($id, string $contentType = self::contentTypes['getDataProvidersId'][0])
+    {
+        return $this->getDataProvidersIdAsyncWithHttpInfo($id, $contentType);
+    }
+
+    /** Compatibility alias for getDataProvidersIdRequest(). */
+    protected function dataProvidersIdGetRequest($id, string $contentType = self::contentTypes['getDataProvidersId'][0])
+    {
+        return $this->getDataProvidersIdRequest($id, $contentType);
+    }
+
+    /** Compatibility alias for getDataProvidersIdIsAlive(). */
+    public function dataProvidersIdIsAliveGet($id, string $contentType = self::contentTypes['getDataProvidersIdIsAlive'][0])
+    {
+        return $this->getDataProvidersIdIsAlive($id, $contentType);
+    }
+
+    /** Compatibility alias for getDataProvidersIdIsAliveWithHttpInfo(). */
+    public function dataProvidersIdIsAliveGetWithHttpInfo($id, string $contentType = self::contentTypes['getDataProvidersIdIsAlive'][0])
+    {
+        return $this->getDataProvidersIdIsAliveWithHttpInfo($id, $contentType);
+    }
+
+    /** Compatibility alias for getDataProvidersIdIsAliveAsync(). */
+    public function dataProvidersIdIsAliveGetAsync($id, string $contentType = self::contentTypes['getDataProvidersIdIsAlive'][0])
+    {
+        return $this->getDataProvidersIdIsAliveAsync($id, $contentType);
+    }
+
+    /** Compatibility alias for getDataProvidersIdIsAliveAsyncWithHttpInfo(). */
+    public function dataProvidersIdIsAliveGetAsyncWithHttpInfo($id, string $contentType = self::contentTypes['getDataProvidersIdIsAlive'][0])
+    {
+        return $this->getDataProvidersIdIsAliveAsyncWithHttpInfo($id, $contentType);
+    }
+
+    /** Compatibility alias for getDataProvidersIdIsAliveRequest(). */
+    protected function dataProvidersIdIsAliveGetRequest($id, string $contentType = self::contentTypes['getDataProvidersIdIsAlive'][0])
+    {
+        return $this->getDataProvidersIdIsAliveRequest($id, $contentType);
+    }
+
+    /** Compatibility alias for postDataProvidersIdRegister(). */
+    public function dataProvidersIdRegisterPost($id, $multi_registration_mod_req, string $contentType = self::contentTypes['postDataProvidersIdRegister'][0])
+    {
+        return $this->postDataProvidersIdRegister($id, $multi_registration_mod_req, $contentType);
+    }
+
+    /** Compatibility alias for postDataProvidersIdRegisterWithHttpInfo(). */
+    public function dataProvidersIdRegisterPostWithHttpInfo($id, $multi_registration_mod_req, string $contentType = self::contentTypes['postDataProvidersIdRegister'][0])
+    {
+        return $this->postDataProvidersIdRegisterWithHttpInfo($id, $multi_registration_mod_req, $contentType);
+    }
+
+    /** Compatibility alias for postDataProvidersIdRegisterAsync(). */
+    public function dataProvidersIdRegisterPostAsync($id, $multi_registration_mod_req, string $contentType = self::contentTypes['postDataProvidersIdRegister'][0])
+    {
+        return $this->postDataProvidersIdRegisterAsync($id, $multi_registration_mod_req, $contentType);
+    }
+
+    /** Compatibility alias for postDataProvidersIdRegisterAsyncWithHttpInfo(). */
+    public function dataProvidersIdRegisterPostAsyncWithHttpInfo($id, $multi_registration_mod_req, string $contentType = self::contentTypes['postDataProvidersIdRegister'][0])
+    {
+        return $this->postDataProvidersIdRegisterAsyncWithHttpInfo($id, $multi_registration_mod_req, $contentType);
+    }
+
+    /** Compatibility alias for postDataProvidersIdRegisterRequest(). */
+    protected function dataProvidersIdRegisterPostRequest($id, $multi_registration_mod_req, string $contentType = self::contentTypes['postDataProvidersIdRegister'][0])
+    {
+        return $this->postDataProvidersIdRegisterRequest($id, $multi_registration_mod_req, $contentType);
+    }
+
+    /** Compatibility alias for postDataProvidersIdUnregister(). */
+    public function dataProvidersIdUnregisterPost($id, $multi_registration_mod_req, string $contentType = self::contentTypes['postDataProvidersIdUnregister'][0])
+    {
+        return $this->postDataProvidersIdUnregister($id, $multi_registration_mod_req, $contentType);
+    }
+
+    /** Compatibility alias for postDataProvidersIdUnregisterWithHttpInfo(). */
+    public function dataProvidersIdUnregisterPostWithHttpInfo($id, $multi_registration_mod_req, string $contentType = self::contentTypes['postDataProvidersIdUnregister'][0])
+    {
+        return $this->postDataProvidersIdUnregisterWithHttpInfo($id, $multi_registration_mod_req, $contentType);
+    }
+
+    /** Compatibility alias for postDataProvidersIdUnregisterAsync(). */
+    public function dataProvidersIdUnregisterPostAsync($id, $multi_registration_mod_req, string $contentType = self::contentTypes['postDataProvidersIdUnregister'][0])
+    {
+        return $this->postDataProvidersIdUnregisterAsync($id, $multi_registration_mod_req, $contentType);
+    }
+
+    /** Compatibility alias for postDataProvidersIdUnregisterAsyncWithHttpInfo(). */
+    public function dataProvidersIdUnregisterPostAsyncWithHttpInfo($id, $multi_registration_mod_req, string $contentType = self::contentTypes['postDataProvidersIdUnregister'][0])
+    {
+        return $this->postDataProvidersIdUnregisterAsyncWithHttpInfo($id, $multi_registration_mod_req, $contentType);
+    }
+
+    /** Compatibility alias for postDataProvidersIdUnregisterRequest(). */
+    protected function dataProvidersIdUnregisterPostRequest($id, $multi_registration_mod_req, string $contentType = self::contentTypes['postDataProvidersIdUnregister'][0])
+    {
+        return $this->postDataProvidersIdUnregisterRequest($id, $multi_registration_mod_req, $contentType);
+    }
 }

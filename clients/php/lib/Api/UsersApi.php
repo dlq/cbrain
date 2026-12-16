@@ -1619,4 +1619,154 @@ class UsersApi
 
         return $statusCode >= $left && $statusCode <= $right;
     }
+
+    /** Compatibility alias for getUsers(). */
+    public function usersGet($page = null, $per_page = null, string $contentType = self::contentTypes['getUsers'][0])
+    {
+        return $this->getUsers($page, $per_page, $contentType);
+    }
+
+    /** Compatibility alias for getUsersWithHttpInfo(). */
+    public function usersGetWithHttpInfo($page = null, $per_page = null, string $contentType = self::contentTypes['getUsers'][0])
+    {
+        return $this->getUsersWithHttpInfo($page, $per_page, $contentType);
+    }
+
+    /** Compatibility alias for getUsersAsync(). */
+    public function usersGetAsync($page = null, $per_page = null, string $contentType = self::contentTypes['getUsers'][0])
+    {
+        return $this->getUsersAsync($page, $per_page, $contentType);
+    }
+
+    /** Compatibility alias for getUsersAsyncWithHttpInfo(). */
+    public function usersGetAsyncWithHttpInfo($page = null, $per_page = null, string $contentType = self::contentTypes['getUsers'][0])
+    {
+        return $this->getUsersAsyncWithHttpInfo($page, $per_page, $contentType);
+    }
+
+    /** Compatibility alias for getUsersRequest(). */
+    protected function usersGetRequest($page = null, $per_page = null, string $contentType = self::contentTypes['getUsers'][0])
+    {
+        return $this->getUsersRequest($page, $per_page, $contentType);
+    }
+
+    /** Compatibility alias for deleteUsersId(). */
+    public function usersIdDelete($id, string $contentType = self::contentTypes['deleteUsersId'][0])
+    {
+        return $this->deleteUsersId($id, $contentType);
+    }
+
+    /** Compatibility alias for deleteUsersIdWithHttpInfo(). */
+    public function usersIdDeleteWithHttpInfo($id, string $contentType = self::contentTypes['deleteUsersId'][0])
+    {
+        return $this->deleteUsersIdWithHttpInfo($id, $contentType);
+    }
+
+    /** Compatibility alias for deleteUsersIdAsync(). */
+    public function usersIdDeleteAsync($id, string $contentType = self::contentTypes['deleteUsersId'][0])
+    {
+        return $this->deleteUsersIdAsync($id, $contentType);
+    }
+
+    /** Compatibility alias for deleteUsersIdAsyncWithHttpInfo(). */
+    public function usersIdDeleteAsyncWithHttpInfo($id, string $contentType = self::contentTypes['deleteUsersId'][0])
+    {
+        return $this->deleteUsersIdAsyncWithHttpInfo($id, $contentType);
+    }
+
+    /** Compatibility alias for deleteUsersIdRequest(). */
+    protected function usersIdDeleteRequest($id, string $contentType = self::contentTypes['deleteUsersId'][0])
+    {
+        return $this->deleteUsersIdRequest($id, $contentType);
+    }
+
+    /** Compatibility alias for getUsersId(). */
+    public function usersIdGet($id, string $contentType = self::contentTypes['getUsersId'][0])
+    {
+        return $this->getUsersId($id, $contentType);
+    }
+
+    /** Compatibility alias for getUsersIdWithHttpInfo(). */
+    public function usersIdGetWithHttpInfo($id, string $contentType = self::contentTypes['getUsersId'][0])
+    {
+        return $this->getUsersIdWithHttpInfo($id, $contentType);
+    }
+
+    /** Compatibility alias for getUsersIdAsync(). */
+    public function usersIdGetAsync($id, string $contentType = self::contentTypes['getUsersId'][0])
+    {
+        return $this->getUsersIdAsync($id, $contentType);
+    }
+
+    /** Compatibility alias for getUsersIdAsyncWithHttpInfo(). */
+    public function usersIdGetAsyncWithHttpInfo($id, string $contentType = self::contentTypes['getUsersId'][0])
+    {
+        return $this->getUsersIdAsyncWithHttpInfo($id, $contentType);
+    }
+
+    /** Compatibility alias for getUsersIdRequest(). */
+    protected function usersIdGetRequest($id, string $contentType = self::contentTypes['getUsersId'][0])
+    {
+        return $this->getUsersIdRequest($id, $contentType);
+    }
+
+    /** Compatibility alias for patchUsersId(). */
+    public function usersIdPatch($id, $user_mod_req, string $contentType = self::contentTypes['patchUsersId'][0])
+    {
+        return $this->patchUsersId($id, $user_mod_req, $contentType);
+    }
+
+    /** Compatibility alias for patchUsersIdWithHttpInfo(). */
+    public function usersIdPatchWithHttpInfo($id, $user_mod_req, string $contentType = self::contentTypes['patchUsersId'][0])
+    {
+        return $this->patchUsersIdWithHttpInfo($id, $user_mod_req, $contentType);
+    }
+
+    /** Compatibility alias for patchUsersIdAsync(). */
+    public function usersIdPatchAsync($id, $user_mod_req, string $contentType = self::contentTypes['patchUsersId'][0])
+    {
+        return $this->patchUsersIdAsync($id, $user_mod_req, $contentType);
+    }
+
+    /** Compatibility alias for patchUsersIdAsyncWithHttpInfo(). */
+    public function usersIdPatchAsyncWithHttpInfo($id, $user_mod_req, string $contentType = self::contentTypes['patchUsersId'][0])
+    {
+        return $this->patchUsersIdAsyncWithHttpInfo($id, $user_mod_req, $contentType);
+    }
+
+    /** Compatibility alias for patchUsersIdRequest(). */
+    protected function usersIdPatchRequest($id, $user_mod_req, string $contentType = self::contentTypes['patchUsersId'][0])
+    {
+        return $this->patchUsersIdRequest($id, $user_mod_req, $contentType);
+    }
+
+    /** Compatibility alias for postUsers(). */
+    public function usersPost($user_mod_req, string $contentType = self::contentTypes['postUsers'][0])
+    {
+        return $this->postUsers($user_mod_req, $contentType);
+    }
+
+    /** Compatibility alias for postUsersWithHttpInfo(). */
+    public function usersPostWithHttpInfo($user_mod_req, string $contentType = self::contentTypes['postUsers'][0])
+    {
+        return $this->postUsersWithHttpInfo($user_mod_req, $contentType);
+    }
+
+    /** Compatibility alias for postUsersAsync(). */
+    public function usersPostAsync($user_mod_req, string $contentType = self::contentTypes['postUsers'][0])
+    {
+        return $this->postUsersAsync($user_mod_req, $contentType);
+    }
+
+    /** Compatibility alias for postUsersAsyncWithHttpInfo(). */
+    public function usersPostAsyncWithHttpInfo($user_mod_req, string $contentType = self::contentTypes['postUsers'][0])
+    {
+        return $this->postUsersAsyncWithHttpInfo($user_mod_req, $contentType);
+    }
+
+    /** Compatibility alias for postUsersRequest(). */
+    protected function usersPostRequest($user_mod_req, string $contentType = self::contentTypes['postUsers'][0])
+    {
+        return $this->postUsersRequest($user_mod_req, $contentType);
+    }
 }

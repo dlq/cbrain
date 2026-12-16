@@ -76,7 +76,7 @@ class HeaderSelector
         $accept = array_filter($accept);
 
         if (count($accept) === 0) {
-            return null;
+            return 'application/json';
         }
 
         # If there's only one Accept header, just use it

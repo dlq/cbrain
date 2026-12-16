@@ -516,13 +516,15 @@ conf = cbrain_api.Configuration(
         :return: The Auth Settings information dict.
         """
         auth: AuthSettings = {}
-        if 'BrainPortalSession' in self.api_key:
+        # Compatibility with the previous client's token configuration key.
+        query_key = 'BrainPortalSession' if 'BrainPortalSession' in self.api_key else 'cbrain_api_token'
+        if query_key in self.api_key:
             auth['BrainPortalSession'] = {
                 'type': 'api_key',
                 'in': 'query',
                 'key': 'cbrain_api_token',
                 'value': self.get_api_key_with_prefix(
-                    'BrainPortalSession',
+                    query_key,
                 ),
             }
         if 'BrainPortalSessionHeader' in self.api_key:

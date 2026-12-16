@@ -25,6 +25,7 @@ from cbrain_api.models.multi_registration_mod_req import MultiRegistrationModReq
 from cbrain_api.models.registration_info import RegistrationInfo
 
 from cbrain_api.api_client import ApiClient, RequestSerialized
+from cbrain_api._legacy import legacy_alias
 from cbrain_api.api_response import ApiResponse
 from cbrain_api.rest import RESTResponseType
 
@@ -2016,4 +2017,18 @@ class DataProvidersApi:
             _request_auth=_request_auth
         )
 
-
+    # Compatibility aliases for the previous Swagger client.
+    data_providers_get = legacy_alias(get_data_providers)
+    data_providers_get_with_http_info = legacy_alias(get_data_providers_with_http_info, with_http_info=True)
+    data_providers_id_browse_get = legacy_alias(get_data_providers_id_browse)
+    data_providers_id_browse_get_with_http_info = legacy_alias(get_data_providers_id_browse_with_http_info, with_http_info=True)
+    data_providers_id_delete_post = legacy_alias(post_data_providers_id_delete)
+    data_providers_id_delete_post_with_http_info = legacy_alias(post_data_providers_id_delete_with_http_info, with_http_info=True)
+    data_providers_id_get = legacy_alias(get_data_providers_id)
+    data_providers_id_get_with_http_info = legacy_alias(get_data_providers_id_with_http_info, with_http_info=True)
+    data_providers_id_is_alive_get = legacy_alias(get_data_providers_id_is_alive)
+    data_providers_id_is_alive_get_with_http_info = legacy_alias(get_data_providers_id_is_alive_with_http_info, with_http_info=True)
+    data_providers_id_register_post = legacy_alias(post_data_providers_id_register)
+    data_providers_id_register_post_with_http_info = legacy_alias(post_data_providers_id_register_with_http_info, with_http_info=True)
+    data_providers_id_unregister_post = legacy_alias(post_data_providers_id_unregister)
+    data_providers_id_unregister_post_with_http_info = legacy_alias(post_data_providers_id_unregister_with_http_info, with_http_info=True)

@@ -22,6 +22,7 @@ from typing_extensions import Annotated
 from cbrain_api.models.tool_config import ToolConfig
 
 from cbrain_api.api_client import ApiClient, RequestSerialized
+from cbrain_api._legacy import legacy_alias
 from cbrain_api.api_response import ApiResponse
 from cbrain_api.rest import RESTResponseType
 
@@ -587,4 +588,8 @@ class ToolConfigsApi:
             _request_auth=_request_auth
         )
 
-
+    # Compatibility aliases for the previous Swagger client.
+    tool_configs_get = legacy_alias(get_tool_configs)
+    tool_configs_get_with_http_info = legacy_alias(get_tool_configs_with_http_info, with_http_info=True)
+    tool_configs_id_get = legacy_alias(get_tool_configs_id)
+    tool_configs_id_get_with_http_info = legacy_alias(get_tool_configs_id_with_http_info, with_http_info=True)

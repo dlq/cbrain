@@ -206,5 +206,13 @@ module CbrainClient
       end
       return data, status_code, headers
     end
+
+    # Compatibility aliases for the previous Swagger client.
+    alias_method :session_delete, :delete_session
+    alias_method :session_delete_with_http_info, :delete_session_with_http_info
+    alias_method :session_get, :get_session
+    alias_method :session_get_with_http_info, :get_session_with_http_info
+    alias_method :session_post, :post_session
+    alias_method :session_post_with_http_info, :post_session_with_http_info
   end
 end

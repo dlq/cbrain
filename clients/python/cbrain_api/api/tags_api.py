@@ -23,6 +23,7 @@ from cbrain_api.models.tag import Tag
 from cbrain_api.models.update_tag_put_request import UpdateTagPutRequest
 
 from cbrain_api.api_client import ApiClient, RequestSerialized
+from cbrain_api._legacy import legacy_alias, tag_for_create, tag_for_update
 from cbrain_api.api_response import ApiResponse
 from cbrain_api.rest import RESTResponseType
 
@@ -1684,4 +1685,14 @@ class TagsApi:
             _request_auth=_request_auth
         )
 
-
+    # Compatibility aliases for the previous Swagger client.
+    tags_get = legacy_alias(list_tags)
+    tags_get_with_http_info = legacy_alias(list_tags_with_http_info, with_http_info=True)
+    tags_id_delete = legacy_alias(delete_tag)
+    tags_id_delete_with_http_info = legacy_alias(delete_tag_with_http_info, with_http_info=True)
+    tags_id_get = legacy_alias(get_tag)
+    tags_id_get_with_http_info = legacy_alias(get_tag_with_http_info, with_http_info=True)
+    tags_id_put = legacy_alias(update_tag_put, argument=(1, 'tag_mod_req', 'update_tag_put_request', tag_for_update))
+    tags_id_put_with_http_info = legacy_alias(update_tag_put_with_http_info, argument=(1, 'tag_mod_req', 'update_tag_put_request', tag_for_update), with_http_info=True)
+    tags_post = legacy_alias(create_tag, argument=(0, 'tag_mod_req', 'create_tag_request', tag_for_create))
+    tags_post_with_http_info = legacy_alias(create_tag_with_http_info, argument=(0, 'tag_mod_req', 'create_tag_request', tag_for_create), with_http_info=True)

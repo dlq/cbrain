@@ -144,5 +144,11 @@ module CbrainClient
       end
       return data, status_code, headers
     end
+
+    # Compatibility aliases for the previous Swagger client.
+    alias_method :tool_configs_get, :get_tool_configs
+    alias_method :tool_configs_get_with_http_info, :get_tool_configs_with_http_info
+    alias_method :tool_configs_id_get, :get_tool_configs_id
+    alias_method :tool_configs_id_get_with_http_info, :get_tool_configs_id_with_http_info
   end
 end

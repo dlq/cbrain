@@ -26,6 +26,8 @@ generate php 'composerPackageName=aces/cbrain-php-client,invokerPackage=Swagger\
 generate python 'packageName=cbrain_api,packageVersion=8.0.0' cbrain-python-client
 generate ruby 'gemName=cbrain_client,moduleName=CbrainClient,gemVersion=8.0.0,gemLicense=GPL-3.0-only,gemHomepage=https://github.com/aces/cbrain-client-gem' cbrain-client-gem
 
+python3 "$clients_dir/compat/apply.py" "$output"
+
 for language in php python ruby; do
   mkdir -p "$clients_dir/$language"
   rsync -a --delete "$output/$language/" "$clients_dir/$language/"

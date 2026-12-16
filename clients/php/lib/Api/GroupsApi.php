@@ -1522,4 +1522,154 @@ class GroupsApi
 
         return $statusCode >= $left && $statusCode <= $right;
     }
+
+    /** Compatibility alias for getGroups(). */
+    public function groupsGet($page = null, $per_page = null, string $contentType = self::contentTypes['getGroups'][0])
+    {
+        return $this->getGroups($page, $per_page, $contentType);
+    }
+
+    /** Compatibility alias for getGroupsWithHttpInfo(). */
+    public function groupsGetWithHttpInfo($page = null, $per_page = null, string $contentType = self::contentTypes['getGroups'][0])
+    {
+        return $this->getGroupsWithHttpInfo($page, $per_page, $contentType);
+    }
+
+    /** Compatibility alias for getGroupsAsync(). */
+    public function groupsGetAsync($page = null, $per_page = null, string $contentType = self::contentTypes['getGroups'][0])
+    {
+        return $this->getGroupsAsync($page, $per_page, $contentType);
+    }
+
+    /** Compatibility alias for getGroupsAsyncWithHttpInfo(). */
+    public function groupsGetAsyncWithHttpInfo($page = null, $per_page = null, string $contentType = self::contentTypes['getGroups'][0])
+    {
+        return $this->getGroupsAsyncWithHttpInfo($page, $per_page, $contentType);
+    }
+
+    /** Compatibility alias for getGroupsRequest(). */
+    protected function groupsGetRequest($page = null, $per_page = null, string $contentType = self::contentTypes['getGroups'][0])
+    {
+        return $this->getGroupsRequest($page, $per_page, $contentType);
+    }
+
+    /** Compatibility alias for deleteGroupsId(). */
+    public function groupsIdDelete($id, string $contentType = self::contentTypes['deleteGroupsId'][0])
+    {
+        return $this->deleteGroupsId($id, $contentType);
+    }
+
+    /** Compatibility alias for deleteGroupsIdWithHttpInfo(). */
+    public function groupsIdDeleteWithHttpInfo($id, string $contentType = self::contentTypes['deleteGroupsId'][0])
+    {
+        return $this->deleteGroupsIdWithHttpInfo($id, $contentType);
+    }
+
+    /** Compatibility alias for deleteGroupsIdAsync(). */
+    public function groupsIdDeleteAsync($id, string $contentType = self::contentTypes['deleteGroupsId'][0])
+    {
+        return $this->deleteGroupsIdAsync($id, $contentType);
+    }
+
+    /** Compatibility alias for deleteGroupsIdAsyncWithHttpInfo(). */
+    public function groupsIdDeleteAsyncWithHttpInfo($id, string $contentType = self::contentTypes['deleteGroupsId'][0])
+    {
+        return $this->deleteGroupsIdAsyncWithHttpInfo($id, $contentType);
+    }
+
+    /** Compatibility alias for deleteGroupsIdRequest(). */
+    protected function groupsIdDeleteRequest($id, string $contentType = self::contentTypes['deleteGroupsId'][0])
+    {
+        return $this->deleteGroupsIdRequest($id, $contentType);
+    }
+
+    /** Compatibility alias for getGroupsId(). */
+    public function groupsIdGet($id, string $contentType = self::contentTypes['getGroupsId'][0])
+    {
+        return $this->getGroupsId($id, $contentType);
+    }
+
+    /** Compatibility alias for getGroupsIdWithHttpInfo(). */
+    public function groupsIdGetWithHttpInfo($id, string $contentType = self::contentTypes['getGroupsId'][0])
+    {
+        return $this->getGroupsIdWithHttpInfo($id, $contentType);
+    }
+
+    /** Compatibility alias for getGroupsIdAsync(). */
+    public function groupsIdGetAsync($id, string $contentType = self::contentTypes['getGroupsId'][0])
+    {
+        return $this->getGroupsIdAsync($id, $contentType);
+    }
+
+    /** Compatibility alias for getGroupsIdAsyncWithHttpInfo(). */
+    public function groupsIdGetAsyncWithHttpInfo($id, string $contentType = self::contentTypes['getGroupsId'][0])
+    {
+        return $this->getGroupsIdAsyncWithHttpInfo($id, $contentType);
+    }
+
+    /** Compatibility alias for getGroupsIdRequest(). */
+    protected function groupsIdGetRequest($id, string $contentType = self::contentTypes['getGroupsId'][0])
+    {
+        return $this->getGroupsIdRequest($id, $contentType);
+    }
+
+    /** Compatibility alias for putGroupsId(). */
+    public function groupsIdPut($id, $group_mod_req, string $contentType = self::contentTypes['putGroupsId'][0])
+    {
+        return $this->putGroupsId($id, $group_mod_req->getGroup(), $contentType);
+    }
+
+    /** Compatibility alias for putGroupsIdWithHttpInfo(). */
+    public function groupsIdPutWithHttpInfo($id, $group_mod_req, string $contentType = self::contentTypes['putGroupsId'][0])
+    {
+        return $this->putGroupsIdWithHttpInfo($id, $group_mod_req->getGroup(), $contentType);
+    }
+
+    /** Compatibility alias for putGroupsIdAsync(). */
+    public function groupsIdPutAsync($id, $group_mod_req, string $contentType = self::contentTypes['putGroupsId'][0])
+    {
+        return $this->putGroupsIdAsync($id, $group_mod_req->getGroup(), $contentType);
+    }
+
+    /** Compatibility alias for putGroupsIdAsyncWithHttpInfo(). */
+    public function groupsIdPutAsyncWithHttpInfo($id, $group_mod_req, string $contentType = self::contentTypes['putGroupsId'][0])
+    {
+        return $this->putGroupsIdAsyncWithHttpInfo($id, $group_mod_req->getGroup(), $contentType);
+    }
+
+    /** Compatibility alias for putGroupsIdRequest(). */
+    protected function groupsIdPutRequest($id, $group_mod_req, string $contentType = self::contentTypes['putGroupsId'][0])
+    {
+        return $this->putGroupsIdRequest($id, $group_mod_req->getGroup(), $contentType);
+    }
+
+    /** Compatibility alias for postGroups(). */
+    public function groupsPost($group_mod_req, string $contentType = self::contentTypes['postGroups'][0])
+    {
+        return $this->postGroups($group_mod_req, $contentType);
+    }
+
+    /** Compatibility alias for postGroupsWithHttpInfo(). */
+    public function groupsPostWithHttpInfo($group_mod_req, string $contentType = self::contentTypes['postGroups'][0])
+    {
+        return $this->postGroupsWithHttpInfo($group_mod_req, $contentType);
+    }
+
+    /** Compatibility alias for postGroupsAsync(). */
+    public function groupsPostAsync($group_mod_req, string $contentType = self::contentTypes['postGroups'][0])
+    {
+        return $this->postGroupsAsync($group_mod_req, $contentType);
+    }
+
+    /** Compatibility alias for postGroupsAsyncWithHttpInfo(). */
+    public function groupsPostAsyncWithHttpInfo($group_mod_req, string $contentType = self::contentTypes['postGroups'][0])
+    {
+        return $this->postGroupsAsyncWithHttpInfo($group_mod_req, $contentType);
+    }
+
+    /** Compatibility alias for postGroupsRequest(). */
+    protected function groupsPostRequest($group_mod_req, string $contentType = self::contentTypes['postGroups'][0])
+    {
+        return $this->postGroupsRequest($group_mod_req, $contentType);
+    }
 }

@@ -411,5 +411,17 @@ module CbrainClient
       end
       return data, status_code, headers
     end
+
+    # Compatibility aliases for the previous Swagger client.
+    alias_method :tags_get, :list_tags
+    alias_method :tags_get_with_http_info, :list_tags_with_http_info
+    alias_method :tags_id_delete, :delete_tag
+    alias_method :tags_id_delete_with_http_info, :delete_tag_with_http_info
+    alias_method :tags_id_get, :get_tag
+    alias_method :tags_id_get_with_http_info, :get_tag_with_http_info
+    alias_method :tags_id_put, :update_tag_put
+    alias_method :tags_id_put_with_http_info, :update_tag_put_with_http_info
+    alias_method :tags_post, :create_tag
+    alias_method :tags_post_with_http_info, :create_tag_with_http_info
   end
 end

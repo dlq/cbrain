@@ -948,4 +948,94 @@ class SessionsApi
 
         return $statusCode >= $left && $statusCode <= $right;
     }
+
+    /** Compatibility alias for deleteSession(). */
+    public function sessionDelete(string $contentType = self::contentTypes['deleteSession'][0])
+    {
+        return $this->deleteSession($contentType);
+    }
+
+    /** Compatibility alias for deleteSessionWithHttpInfo(). */
+    public function sessionDeleteWithHttpInfo(string $contentType = self::contentTypes['deleteSession'][0])
+    {
+        return $this->deleteSessionWithHttpInfo($contentType);
+    }
+
+    /** Compatibility alias for deleteSessionAsync(). */
+    public function sessionDeleteAsync(string $contentType = self::contentTypes['deleteSession'][0])
+    {
+        return $this->deleteSessionAsync($contentType);
+    }
+
+    /** Compatibility alias for deleteSessionAsyncWithHttpInfo(). */
+    public function sessionDeleteAsyncWithHttpInfo(string $contentType = self::contentTypes['deleteSession'][0])
+    {
+        return $this->deleteSessionAsyncWithHttpInfo($contentType);
+    }
+
+    /** Compatibility alias for deleteSessionRequest(). */
+    protected function sessionDeleteRequest(string $contentType = self::contentTypes['deleteSession'][0])
+    {
+        return $this->deleteSessionRequest($contentType);
+    }
+
+    /** Compatibility alias for getSession(). */
+    public function sessionGet(string $contentType = self::contentTypes['getSession'][0])
+    {
+        return $this->getSession($contentType);
+    }
+
+    /** Compatibility alias for getSessionWithHttpInfo(). */
+    public function sessionGetWithHttpInfo(string $contentType = self::contentTypes['getSession'][0])
+    {
+        return $this->getSessionWithHttpInfo($contentType);
+    }
+
+    /** Compatibility alias for getSessionAsync(). */
+    public function sessionGetAsync(string $contentType = self::contentTypes['getSession'][0])
+    {
+        return $this->getSessionAsync($contentType);
+    }
+
+    /** Compatibility alias for getSessionAsyncWithHttpInfo(). */
+    public function sessionGetAsyncWithHttpInfo(string $contentType = self::contentTypes['getSession'][0])
+    {
+        return $this->getSessionAsyncWithHttpInfo($contentType);
+    }
+
+    /** Compatibility alias for getSessionRequest(). */
+    protected function sessionGetRequest(string $contentType = self::contentTypes['getSession'][0])
+    {
+        return $this->getSessionRequest($contentType);
+    }
+
+    /** Compatibility alias for postSession(). */
+    public function sessionPost($login, $password, string $contentType = self::contentTypes['postSession'][0])
+    {
+        return $this->postSession($login, $password, $contentType);
+    }
+
+    /** Compatibility alias for postSessionWithHttpInfo(). */
+    public function sessionPostWithHttpInfo($login, $password, string $contentType = self::contentTypes['postSession'][0])
+    {
+        return $this->postSessionWithHttpInfo($login, $password, $contentType);
+    }
+
+    /** Compatibility alias for postSessionAsync(). */
+    public function sessionPostAsync($login, $password, string $contentType = self::contentTypes['postSession'][0])
+    {
+        return $this->postSessionAsync($login, $password, $contentType);
+    }
+
+    /** Compatibility alias for postSessionAsyncWithHttpInfo(). */
+    public function sessionPostAsyncWithHttpInfo($login, $password, string $contentType = self::contentTypes['postSession'][0])
+    {
+        return $this->postSessionAsyncWithHttpInfo($login, $password, $contentType);
+    }
+
+    /** Compatibility alias for postSessionRequest(). */
+    protected function sessionPostRequest($login, $password, string $contentType = self::contentTypes['postSession'][0])
+    {
+        return $this->postSessionRequest($login, $password, $contentType);
+    }
 }

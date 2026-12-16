@@ -24,6 +24,7 @@ from cbrain_api.models.userfile import Userfile
 from cbrain_api.models.userfile_mod_req import UserfileModReq
 
 from cbrain_api.api_client import ApiClient, RequestSerialized
+from cbrain_api._legacy import legacy_alias, unchanged
 from cbrain_api.api_response import ApiResponse
 from cbrain_api.rest import RESTResponseType
 
@@ -3149,4 +3150,26 @@ class UserfilesApi:
             _request_auth=_request_auth
         )
 
-
+    # Compatibility aliases for the previous Swagger client.
+    userfiles_change_provider_post = legacy_alias(post_userfiles_change_provider, argument=(0, 'multi_userfile_mod_req', 'multi_userfiles_mod_req', unchanged))
+    userfiles_change_provider_post_with_http_info = legacy_alias(post_userfiles_change_provider_with_http_info, argument=(0, 'multi_userfile_mod_req', 'multi_userfiles_mod_req', unchanged), with_http_info=True)
+    userfiles_compress_post = legacy_alias(post_userfiles_compress, argument=(0, 'multi_userfile_mod_req', 'multi_userfiles_mod_req', unchanged))
+    userfiles_compress_post_with_http_info = legacy_alias(post_userfiles_compress_with_http_info, argument=(0, 'multi_userfile_mod_req', 'multi_userfiles_mod_req', unchanged), with_http_info=True)
+    userfiles_delete_files_delete = legacy_alias(delete_userfiles_delete_files, argument=(0, 'multi_userfile_mod_req', 'multi_userfiles_mod_req', unchanged))
+    userfiles_delete_files_delete_with_http_info = legacy_alias(delete_userfiles_delete_files_with_http_info, argument=(0, 'multi_userfile_mod_req', 'multi_userfiles_mod_req', unchanged), with_http_info=True)
+    userfiles_download_post = legacy_alias(post_userfiles_download, argument=(0, 'multi_userfile_mod_req', 'multi_userfiles_mod_req', unchanged))
+    userfiles_download_post_with_http_info = legacy_alias(post_userfiles_download_with_http_info, argument=(0, 'multi_userfile_mod_req', 'multi_userfiles_mod_req', unchanged), with_http_info=True)
+    userfiles_get = legacy_alias(get_userfiles)
+    userfiles_get_with_http_info = legacy_alias(get_userfiles_with_http_info, with_http_info=True)
+    userfiles_id_content_get = legacy_alias(get_userfiles_id_content)
+    userfiles_id_content_get_with_http_info = legacy_alias(get_userfiles_id_content_with_http_info, with_http_info=True)
+    userfiles_id_get = legacy_alias(get_userfiles_id)
+    userfiles_id_get_with_http_info = legacy_alias(get_userfiles_id_with_http_info, with_http_info=True)
+    userfiles_id_put = legacy_alias(put_userfiles_id)
+    userfiles_id_put_with_http_info = legacy_alias(put_userfiles_id_with_http_info, with_http_info=True)
+    userfiles_post = legacy_alias(post_userfiles)
+    userfiles_post_with_http_info = legacy_alias(post_userfiles_with_http_info, with_http_info=True)
+    userfiles_sync_multiple_post = legacy_alias(post_userfiles_sync_multiple, argument=(0, 'multi_userfile_mod_req', 'multi_userfiles_mod_req', unchanged))
+    userfiles_sync_multiple_post_with_http_info = legacy_alias(post_userfiles_sync_multiple_with_http_info, argument=(0, 'multi_userfile_mod_req', 'multi_userfiles_mod_req', unchanged), with_http_info=True)
+    userfiles_uncompress_post = legacy_alias(post_userfiles_uncompress, argument=(0, 'multi_userfile_mod_req', 'multi_userfiles_mod_req', unchanged))
+    userfiles_uncompress_post_with_http_info = legacy_alias(post_userfiles_uncompress_with_http_info, argument=(0, 'multi_userfile_mod_req', 'multi_userfiles_mod_req', unchanged), with_http_info=True)

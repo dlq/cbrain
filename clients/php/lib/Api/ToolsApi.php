@@ -482,4 +482,34 @@ class ToolsApi
 
         return $statusCode >= $left && $statusCode <= $right;
     }
+
+    /** Compatibility alias for getTools(). */
+    public function toolsGet($page = null, $per_page = null, string $contentType = self::contentTypes['getTools'][0])
+    {
+        return $this->getTools($page, $per_page, $contentType);
+    }
+
+    /** Compatibility alias for getToolsWithHttpInfo(). */
+    public function toolsGetWithHttpInfo($page = null, $per_page = null, string $contentType = self::contentTypes['getTools'][0])
+    {
+        return $this->getToolsWithHttpInfo($page, $per_page, $contentType);
+    }
+
+    /** Compatibility alias for getToolsAsync(). */
+    public function toolsGetAsync($page = null, $per_page = null, string $contentType = self::contentTypes['getTools'][0])
+    {
+        return $this->getToolsAsync($page, $per_page, $contentType);
+    }
+
+    /** Compatibility alias for getToolsAsyncWithHttpInfo(). */
+    public function toolsGetAsyncWithHttpInfo($page = null, $per_page = null, string $contentType = self::contentTypes['getTools'][0])
+    {
+        return $this->getToolsAsyncWithHttpInfo($page, $per_page, $contentType);
+    }
+
+    /** Compatibility alias for getToolsRequest(). */
+    protected function toolsGetRequest($page = null, $per_page = null, string $contentType = self::contentTypes['getTools'][0])
+    {
+        return $this->getToolsRequest($page, $per_page, $contentType);
+    }
 }

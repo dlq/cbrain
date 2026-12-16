@@ -24,6 +24,7 @@ from cbrain_api.models.cbrain_task import CbrainTask
 from cbrain_api.models.cbrain_task_mod_req import CbrainTaskModReq
 
 from cbrain_api.api_client import ApiClient, RequestSerialized
+from cbrain_api._legacy import legacy_alias, unchanged
 from cbrain_api.api_response import ApiResponse
 from cbrain_api.rest import RESTResponseType
 
@@ -1168,4 +1169,10 @@ class TasksApi:
             _request_auth=_request_auth
         )
 
-
+    # Compatibility aliases for the previous Swagger client.
+    tasks_get = legacy_alias(get_tasks)
+    tasks_get_with_http_info = legacy_alias(get_tasks_with_http_info, with_http_info=True)
+    tasks_id_get = legacy_alias(get_tasks_id)
+    tasks_id_get_with_http_info = legacy_alias(get_tasks_id_with_http_info, with_http_info=True)
+    tasks_post = legacy_alias(post_tasks, argument=(0, 'cbrain_task', 'cbrain_task_mod_req', unchanged))
+    tasks_post_with_http_info = legacy_alias(post_tasks_with_http_info, argument=(0, 'cbrain_task', 'cbrain_task_mod_req', unchanged), with_http_info=True)

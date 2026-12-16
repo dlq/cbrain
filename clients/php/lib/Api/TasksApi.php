@@ -1362,4 +1362,94 @@ class TasksApi
 
         return $statusCode >= $left && $statusCode <= $right;
     }
+
+    /** Compatibility alias for getTasks(). */
+    public function tasksGet($page = null, $per_page = null, string $contentType = self::contentTypes['getTasks'][0])
+    {
+        return $this->getTasks($page, $per_page, $contentType);
+    }
+
+    /** Compatibility alias for getTasksWithHttpInfo(). */
+    public function tasksGetWithHttpInfo($page = null, $per_page = null, string $contentType = self::contentTypes['getTasks'][0])
+    {
+        return $this->getTasksWithHttpInfo($page, $per_page, $contentType);
+    }
+
+    /** Compatibility alias for getTasksAsync(). */
+    public function tasksGetAsync($page = null, $per_page = null, string $contentType = self::contentTypes['getTasks'][0])
+    {
+        return $this->getTasksAsync($page, $per_page, $contentType);
+    }
+
+    /** Compatibility alias for getTasksAsyncWithHttpInfo(). */
+    public function tasksGetAsyncWithHttpInfo($page = null, $per_page = null, string $contentType = self::contentTypes['getTasks'][0])
+    {
+        return $this->getTasksAsyncWithHttpInfo($page, $per_page, $contentType);
+    }
+
+    /** Compatibility alias for getTasksRequest(). */
+    protected function tasksGetRequest($page = null, $per_page = null, string $contentType = self::contentTypes['getTasks'][0])
+    {
+        return $this->getTasksRequest($page, $per_page, $contentType);
+    }
+
+    /** Compatibility alias for getTasksId(). */
+    public function tasksIdGet($id, string $contentType = self::contentTypes['getTasksId'][0])
+    {
+        return $this->getTasksId($id, $contentType);
+    }
+
+    /** Compatibility alias for getTasksIdWithHttpInfo(). */
+    public function tasksIdGetWithHttpInfo($id, string $contentType = self::contentTypes['getTasksId'][0])
+    {
+        return $this->getTasksIdWithHttpInfo($id, $contentType);
+    }
+
+    /** Compatibility alias for getTasksIdAsync(). */
+    public function tasksIdGetAsync($id, string $contentType = self::contentTypes['getTasksId'][0])
+    {
+        return $this->getTasksIdAsync($id, $contentType);
+    }
+
+    /** Compatibility alias for getTasksIdAsyncWithHttpInfo(). */
+    public function tasksIdGetAsyncWithHttpInfo($id, string $contentType = self::contentTypes['getTasksId'][0])
+    {
+        return $this->getTasksIdAsyncWithHttpInfo($id, $contentType);
+    }
+
+    /** Compatibility alias for getTasksIdRequest(). */
+    protected function tasksIdGetRequest($id, string $contentType = self::contentTypes['getTasksId'][0])
+    {
+        return $this->getTasksIdRequest($id, $contentType);
+    }
+
+    /** Compatibility alias for postTasks(). */
+    public function tasksPost($cbrain_task, string $contentType = self::contentTypes['postTasks'][0])
+    {
+        return $this->postTasks($cbrain_task, $contentType);
+    }
+
+    /** Compatibility alias for postTasksWithHttpInfo(). */
+    public function tasksPostWithHttpInfo($cbrain_task, string $contentType = self::contentTypes['postTasks'][0])
+    {
+        return $this->postTasksWithHttpInfo($cbrain_task, $contentType);
+    }
+
+    /** Compatibility alias for postTasksAsync(). */
+    public function tasksPostAsync($cbrain_task, string $contentType = self::contentTypes['postTasks'][0])
+    {
+        return $this->postTasksAsync($cbrain_task, $contentType);
+    }
+
+    /** Compatibility alias for postTasksAsyncWithHttpInfo(). */
+    public function tasksPostAsyncWithHttpInfo($cbrain_task, string $contentType = self::contentTypes['postTasks'][0])
+    {
+        return $this->postTasksAsyncWithHttpInfo($cbrain_task, $contentType);
+    }
+
+    /** Compatibility alias for postTasksRequest(). */
+    protected function tasksPostRequest($cbrain_task, string $contentType = self::contentTypes['postTasks'][0])
+    {
+        return $this->postTasksRequest($cbrain_task, $contentType);
+    }
 }

@@ -96,6 +96,7 @@ module CbrainClient
       http_method = http_method.to_sym.downcase
 
       header_params = @default_headers.merge(opts[:header_params] || {})
+      header_params['Accept'] ||= 'application/json'
       query_params = opts[:query_params] || {}
       form_params = opts[:form_params] || {}
       follow_location = opts[:follow_location] || true

@@ -17,11 +17,12 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict
+from pydantic import BaseModel, ConfigDict, field_validator
 from typing import Any, ClassVar, Dict, List, Optional
 from cbrain_api.models.group_mod_req_group import GroupModReqGroup
 from typing import Optional, Set
 from typing_extensions import Self
+from cbrain_api.models.group import Group
 
 class GroupModReq(BaseModel):
     """
@@ -36,6 +37,13 @@ class GroupModReq(BaseModel):
         protected_namespaces=(),
     )
 
+
+    @field_validator('group', mode='before')
+    @classmethod
+    def accept_legacy_group(cls, value):
+        if isinstance(value, Group):
+            return value.model_dump(exclude_unset=True)
+        return value
 
     def to_str(self) -> str:
         """Returns the string representation of the model using alias"""

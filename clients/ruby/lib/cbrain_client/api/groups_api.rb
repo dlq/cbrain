@@ -342,5 +342,21 @@ module CbrainClient
       end
       return data, status_code, headers
     end
+
+    # Compatibility aliases for the previous Swagger client.
+    alias_method :groups_get, :get_groups
+    alias_method :groups_get_with_http_info, :get_groups_with_http_info
+    alias_method :groups_id_delete, :delete_groups_id
+    alias_method :groups_id_delete_with_http_info, :delete_groups_id_with_http_info
+    alias_method :groups_id_get, :get_groups_id
+    alias_method :groups_id_get_with_http_info, :get_groups_id_with_http_info
+    def groups_id_put(id, group_mod_req, opts = {})
+      put_groups_id(id, opts.merge(group: group_mod_req.group))
+    end
+    def groups_id_put_with_http_info(id, group_mod_req, opts = {})
+      put_groups_id_with_http_info(id, opts.merge(group: group_mod_req.group))
+    end
+    alias_method :groups_post, :post_groups
+    alias_method :groups_post_with_http_info, :post_groups_with_http_info
   end
 end

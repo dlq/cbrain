@@ -3074,4 +3074,334 @@ class UserfilesApi
 
         return $statusCode >= $left && $statusCode <= $right;
     }
+
+    /** Compatibility alias for postUserfilesChangeProvider(). */
+    public function userfilesChangeProviderPost($multi_userfile_mod_req, string $contentType = self::contentTypes['postUserfilesChangeProvider'][0])
+    {
+        return $this->postUserfilesChangeProvider($multi_userfile_mod_req, $contentType);
+    }
+
+    /** Compatibility alias for postUserfilesChangeProviderWithHttpInfo(). */
+    public function userfilesChangeProviderPostWithHttpInfo($multi_userfile_mod_req, string $contentType = self::contentTypes['postUserfilesChangeProvider'][0])
+    {
+        return $this->postUserfilesChangeProviderWithHttpInfo($multi_userfile_mod_req, $contentType);
+    }
+
+    /** Compatibility alias for postUserfilesChangeProviderAsync(). */
+    public function userfilesChangeProviderPostAsync($multi_userfile_mod_req, string $contentType = self::contentTypes['postUserfilesChangeProvider'][0])
+    {
+        return $this->postUserfilesChangeProviderAsync($multi_userfile_mod_req, $contentType);
+    }
+
+    /** Compatibility alias for postUserfilesChangeProviderAsyncWithHttpInfo(). */
+    public function userfilesChangeProviderPostAsyncWithHttpInfo($multi_userfile_mod_req, string $contentType = self::contentTypes['postUserfilesChangeProvider'][0])
+    {
+        return $this->postUserfilesChangeProviderAsyncWithHttpInfo($multi_userfile_mod_req, $contentType);
+    }
+
+    /** Compatibility alias for postUserfilesChangeProviderRequest(). */
+    protected function userfilesChangeProviderPostRequest($multi_userfile_mod_req, string $contentType = self::contentTypes['postUserfilesChangeProvider'][0])
+    {
+        return $this->postUserfilesChangeProviderRequest($multi_userfile_mod_req, $contentType);
+    }
+
+    /** Compatibility alias for postUserfilesCompress(). */
+    public function userfilesCompressPost($multi_userfile_mod_req, string $contentType = self::contentTypes['postUserfilesCompress'][0])
+    {
+        return $this->postUserfilesCompress($multi_userfile_mod_req, $contentType);
+    }
+
+    /** Compatibility alias for postUserfilesCompressWithHttpInfo(). */
+    public function userfilesCompressPostWithHttpInfo($multi_userfile_mod_req, string $contentType = self::contentTypes['postUserfilesCompress'][0])
+    {
+        return $this->postUserfilesCompressWithHttpInfo($multi_userfile_mod_req, $contentType);
+    }
+
+    /** Compatibility alias for postUserfilesCompressAsync(). */
+    public function userfilesCompressPostAsync($multi_userfile_mod_req, string $contentType = self::contentTypes['postUserfilesCompress'][0])
+    {
+        return $this->postUserfilesCompressAsync($multi_userfile_mod_req, $contentType);
+    }
+
+    /** Compatibility alias for postUserfilesCompressAsyncWithHttpInfo(). */
+    public function userfilesCompressPostAsyncWithHttpInfo($multi_userfile_mod_req, string $contentType = self::contentTypes['postUserfilesCompress'][0])
+    {
+        return $this->postUserfilesCompressAsyncWithHttpInfo($multi_userfile_mod_req, $contentType);
+    }
+
+    /** Compatibility alias for postUserfilesCompressRequest(). */
+    protected function userfilesCompressPostRequest($multi_userfile_mod_req, string $contentType = self::contentTypes['postUserfilesCompress'][0])
+    {
+        return $this->postUserfilesCompressRequest($multi_userfile_mod_req, $contentType);
+    }
+
+    /** Compatibility alias for deleteUserfilesDeleteFiles(). */
+    public function userfilesDeleteFilesDelete($multi_userfile_mod_req, string $contentType = self::contentTypes['deleteUserfilesDeleteFiles'][0])
+    {
+        return $this->deleteUserfilesDeleteFiles($multi_userfile_mod_req, $contentType);
+    }
+
+    /** Compatibility alias for deleteUserfilesDeleteFilesWithHttpInfo(). */
+    public function userfilesDeleteFilesDeleteWithHttpInfo($multi_userfile_mod_req, string $contentType = self::contentTypes['deleteUserfilesDeleteFiles'][0])
+    {
+        return $this->deleteUserfilesDeleteFilesWithHttpInfo($multi_userfile_mod_req, $contentType);
+    }
+
+    /** Compatibility alias for deleteUserfilesDeleteFilesAsync(). */
+    public function userfilesDeleteFilesDeleteAsync($multi_userfile_mod_req, string $contentType = self::contentTypes['deleteUserfilesDeleteFiles'][0])
+    {
+        return $this->deleteUserfilesDeleteFilesAsync($multi_userfile_mod_req, $contentType);
+    }
+
+    /** Compatibility alias for deleteUserfilesDeleteFilesAsyncWithHttpInfo(). */
+    public function userfilesDeleteFilesDeleteAsyncWithHttpInfo($multi_userfile_mod_req, string $contentType = self::contentTypes['deleteUserfilesDeleteFiles'][0])
+    {
+        return $this->deleteUserfilesDeleteFilesAsyncWithHttpInfo($multi_userfile_mod_req, $contentType);
+    }
+
+    /** Compatibility alias for deleteUserfilesDeleteFilesRequest(). */
+    protected function userfilesDeleteFilesDeleteRequest($multi_userfile_mod_req, string $contentType = self::contentTypes['deleteUserfilesDeleteFiles'][0])
+    {
+        return $this->deleteUserfilesDeleteFilesRequest($multi_userfile_mod_req, $contentType);
+    }
+
+    /** Compatibility alias for postUserfilesDownload(). */
+    public function userfilesDownloadPost($multi_userfile_mod_req, string $contentType = self::contentTypes['postUserfilesDownload'][0])
+    {
+        return $this->postUserfilesDownload($multi_userfile_mod_req, $contentType);
+    }
+
+    /** Compatibility alias for postUserfilesDownloadWithHttpInfo(). */
+    public function userfilesDownloadPostWithHttpInfo($multi_userfile_mod_req, string $contentType = self::contentTypes['postUserfilesDownload'][0])
+    {
+        return $this->postUserfilesDownloadWithHttpInfo($multi_userfile_mod_req, $contentType);
+    }
+
+    /** Compatibility alias for postUserfilesDownloadAsync(). */
+    public function userfilesDownloadPostAsync($multi_userfile_mod_req, string $contentType = self::contentTypes['postUserfilesDownload'][0])
+    {
+        return $this->postUserfilesDownloadAsync($multi_userfile_mod_req, $contentType);
+    }
+
+    /** Compatibility alias for postUserfilesDownloadAsyncWithHttpInfo(). */
+    public function userfilesDownloadPostAsyncWithHttpInfo($multi_userfile_mod_req, string $contentType = self::contentTypes['postUserfilesDownload'][0])
+    {
+        return $this->postUserfilesDownloadAsyncWithHttpInfo($multi_userfile_mod_req, $contentType);
+    }
+
+    /** Compatibility alias for postUserfilesDownloadRequest(). */
+    protected function userfilesDownloadPostRequest($multi_userfile_mod_req, string $contentType = self::contentTypes['postUserfilesDownload'][0])
+    {
+        return $this->postUserfilesDownloadRequest($multi_userfile_mod_req, $contentType);
+    }
+
+    /** Compatibility alias for getUserfiles(). */
+    public function userfilesGet($page = null, $per_page = null, string $contentType = self::contentTypes['getUserfiles'][0])
+    {
+        return $this->getUserfiles($page, $per_page, $contentType);
+    }
+
+    /** Compatibility alias for getUserfilesWithHttpInfo(). */
+    public function userfilesGetWithHttpInfo($page = null, $per_page = null, string $contentType = self::contentTypes['getUserfiles'][0])
+    {
+        return $this->getUserfilesWithHttpInfo($page, $per_page, $contentType);
+    }
+
+    /** Compatibility alias for getUserfilesAsync(). */
+    public function userfilesGetAsync($page = null, $per_page = null, string $contentType = self::contentTypes['getUserfiles'][0])
+    {
+        return $this->getUserfilesAsync($page, $per_page, $contentType);
+    }
+
+    /** Compatibility alias for getUserfilesAsyncWithHttpInfo(). */
+    public function userfilesGetAsyncWithHttpInfo($page = null, $per_page = null, string $contentType = self::contentTypes['getUserfiles'][0])
+    {
+        return $this->getUserfilesAsyncWithHttpInfo($page, $per_page, $contentType);
+    }
+
+    /** Compatibility alias for getUserfilesRequest(). */
+    protected function userfilesGetRequest($page = null, $per_page = null, string $contentType = self::contentTypes['getUserfiles'][0])
+    {
+        return $this->getUserfilesRequest($page, $per_page, $contentType);
+    }
+
+    /** Compatibility alias for getUserfilesIdContent(). */
+    public function userfilesIdContentGet($id, string $contentType = self::contentTypes['getUserfilesIdContent'][0])
+    {
+        return $this->getUserfilesIdContent($id, $contentType);
+    }
+
+    /** Compatibility alias for getUserfilesIdContentWithHttpInfo(). */
+    public function userfilesIdContentGetWithHttpInfo($id, string $contentType = self::contentTypes['getUserfilesIdContent'][0])
+    {
+        return $this->getUserfilesIdContentWithHttpInfo($id, $contentType);
+    }
+
+    /** Compatibility alias for getUserfilesIdContentAsync(). */
+    public function userfilesIdContentGetAsync($id, string $contentType = self::contentTypes['getUserfilesIdContent'][0])
+    {
+        return $this->getUserfilesIdContentAsync($id, $contentType);
+    }
+
+    /** Compatibility alias for getUserfilesIdContentAsyncWithHttpInfo(). */
+    public function userfilesIdContentGetAsyncWithHttpInfo($id, string $contentType = self::contentTypes['getUserfilesIdContent'][0])
+    {
+        return $this->getUserfilesIdContentAsyncWithHttpInfo($id, $contentType);
+    }
+
+    /** Compatibility alias for getUserfilesIdContentRequest(). */
+    protected function userfilesIdContentGetRequest($id, string $contentType = self::contentTypes['getUserfilesIdContent'][0])
+    {
+        return $this->getUserfilesIdContentRequest($id, $contentType);
+    }
+
+    /** Compatibility alias for getUserfilesId(). */
+    public function userfilesIdGet($id, string $contentType = self::contentTypes['getUserfilesId'][0])
+    {
+        return $this->getUserfilesId($id, $contentType);
+    }
+
+    /** Compatibility alias for getUserfilesIdWithHttpInfo(). */
+    public function userfilesIdGetWithHttpInfo($id, string $contentType = self::contentTypes['getUserfilesId'][0])
+    {
+        return $this->getUserfilesIdWithHttpInfo($id, $contentType);
+    }
+
+    /** Compatibility alias for getUserfilesIdAsync(). */
+    public function userfilesIdGetAsync($id, string $contentType = self::contentTypes['getUserfilesId'][0])
+    {
+        return $this->getUserfilesIdAsync($id, $contentType);
+    }
+
+    /** Compatibility alias for getUserfilesIdAsyncWithHttpInfo(). */
+    public function userfilesIdGetAsyncWithHttpInfo($id, string $contentType = self::contentTypes['getUserfilesId'][0])
+    {
+        return $this->getUserfilesIdAsyncWithHttpInfo($id, $contentType);
+    }
+
+    /** Compatibility alias for getUserfilesIdRequest(). */
+    protected function userfilesIdGetRequest($id, string $contentType = self::contentTypes['getUserfilesId'][0])
+    {
+        return $this->getUserfilesIdRequest($id, $contentType);
+    }
+
+    /** Compatibility alias for putUserfilesId(). */
+    public function userfilesIdPut($id, $userfile_mod_req, string $contentType = self::contentTypes['putUserfilesId'][0])
+    {
+        return $this->putUserfilesId($id, $userfile_mod_req, $contentType);
+    }
+
+    /** Compatibility alias for putUserfilesIdWithHttpInfo(). */
+    public function userfilesIdPutWithHttpInfo($id, $userfile_mod_req, string $contentType = self::contentTypes['putUserfilesId'][0])
+    {
+        return $this->putUserfilesIdWithHttpInfo($id, $userfile_mod_req, $contentType);
+    }
+
+    /** Compatibility alias for putUserfilesIdAsync(). */
+    public function userfilesIdPutAsync($id, $userfile_mod_req, string $contentType = self::contentTypes['putUserfilesId'][0])
+    {
+        return $this->putUserfilesIdAsync($id, $userfile_mod_req, $contentType);
+    }
+
+    /** Compatibility alias for putUserfilesIdAsyncWithHttpInfo(). */
+    public function userfilesIdPutAsyncWithHttpInfo($id, $userfile_mod_req, string $contentType = self::contentTypes['putUserfilesId'][0])
+    {
+        return $this->putUserfilesIdAsyncWithHttpInfo($id, $userfile_mod_req, $contentType);
+    }
+
+    /** Compatibility alias for putUserfilesIdRequest(). */
+    protected function userfilesIdPutRequest($id, $userfile_mod_req, string $contentType = self::contentTypes['putUserfilesId'][0])
+    {
+        return $this->putUserfilesIdRequest($id, $userfile_mod_req, $contentType);
+    }
+
+    /** Compatibility alias for postUserfiles(). */
+    public function userfilesPost($upload_file, $data_provider_id, $userfile_group_id, $file_type, $_do_extract = null, $_up_ex_mode = null, string $contentType = self::contentTypes['postUserfiles'][0])
+    {
+        return $this->postUserfiles($upload_file, $data_provider_id, $userfile_group_id, $file_type, $_do_extract, $_up_ex_mode, $contentType);
+    }
+
+    /** Compatibility alias for postUserfilesWithHttpInfo(). */
+    public function userfilesPostWithHttpInfo($upload_file, $data_provider_id, $userfile_group_id, $file_type, $_do_extract = null, $_up_ex_mode = null, string $contentType = self::contentTypes['postUserfiles'][0])
+    {
+        return $this->postUserfilesWithHttpInfo($upload_file, $data_provider_id, $userfile_group_id, $file_type, $_do_extract, $_up_ex_mode, $contentType);
+    }
+
+    /** Compatibility alias for postUserfilesAsync(). */
+    public function userfilesPostAsync($upload_file, $data_provider_id, $userfile_group_id, $file_type, $_do_extract = null, $_up_ex_mode = null, string $contentType = self::contentTypes['postUserfiles'][0])
+    {
+        return $this->postUserfilesAsync($upload_file, $data_provider_id, $userfile_group_id, $file_type, $_do_extract, $_up_ex_mode, $contentType);
+    }
+
+    /** Compatibility alias for postUserfilesAsyncWithHttpInfo(). */
+    public function userfilesPostAsyncWithHttpInfo($upload_file, $data_provider_id, $userfile_group_id, $file_type, $_do_extract = null, $_up_ex_mode = null, string $contentType = self::contentTypes['postUserfiles'][0])
+    {
+        return $this->postUserfilesAsyncWithHttpInfo($upload_file, $data_provider_id, $userfile_group_id, $file_type, $_do_extract, $_up_ex_mode, $contentType);
+    }
+
+    /** Compatibility alias for postUserfilesRequest(). */
+    protected function userfilesPostRequest($upload_file, $data_provider_id, $userfile_group_id, $file_type, $_do_extract = null, $_up_ex_mode = null, string $contentType = self::contentTypes['postUserfiles'][0])
+    {
+        return $this->postUserfilesRequest($upload_file, $data_provider_id, $userfile_group_id, $file_type, $_do_extract, $_up_ex_mode, $contentType);
+    }
+
+    /** Compatibility alias for postUserfilesSyncMultiple(). */
+    public function userfilesSyncMultiplePost($multi_userfile_mod_req, string $contentType = self::contentTypes['postUserfilesSyncMultiple'][0])
+    {
+        return $this->postUserfilesSyncMultiple($multi_userfile_mod_req, $contentType);
+    }
+
+    /** Compatibility alias for postUserfilesSyncMultipleWithHttpInfo(). */
+    public function userfilesSyncMultiplePostWithHttpInfo($multi_userfile_mod_req, string $contentType = self::contentTypes['postUserfilesSyncMultiple'][0])
+    {
+        return $this->postUserfilesSyncMultipleWithHttpInfo($multi_userfile_mod_req, $contentType);
+    }
+
+    /** Compatibility alias for postUserfilesSyncMultipleAsync(). */
+    public function userfilesSyncMultiplePostAsync($multi_userfile_mod_req, string $contentType = self::contentTypes['postUserfilesSyncMultiple'][0])
+    {
+        return $this->postUserfilesSyncMultipleAsync($multi_userfile_mod_req, $contentType);
+    }
+
+    /** Compatibility alias for postUserfilesSyncMultipleAsyncWithHttpInfo(). */
+    public function userfilesSyncMultiplePostAsyncWithHttpInfo($multi_userfile_mod_req, string $contentType = self::contentTypes['postUserfilesSyncMultiple'][0])
+    {
+        return $this->postUserfilesSyncMultipleAsyncWithHttpInfo($multi_userfile_mod_req, $contentType);
+    }
+
+    /** Compatibility alias for postUserfilesSyncMultipleRequest(). */
+    protected function userfilesSyncMultiplePostRequest($multi_userfile_mod_req, string $contentType = self::contentTypes['postUserfilesSyncMultiple'][0])
+    {
+        return $this->postUserfilesSyncMultipleRequest($multi_userfile_mod_req, $contentType);
+    }
+
+    /** Compatibility alias for postUserfilesUncompress(). */
+    public function userfilesUncompressPost($multi_userfile_mod_req, string $contentType = self::contentTypes['postUserfilesUncompress'][0])
+    {
+        return $this->postUserfilesUncompress($multi_userfile_mod_req, $contentType);
+    }
+
+    /** Compatibility alias for postUserfilesUncompressWithHttpInfo(). */
+    public function userfilesUncompressPostWithHttpInfo($multi_userfile_mod_req, string $contentType = self::contentTypes['postUserfilesUncompress'][0])
+    {
+        return $this->postUserfilesUncompressWithHttpInfo($multi_userfile_mod_req, $contentType);
+    }
+
+    /** Compatibility alias for postUserfilesUncompressAsync(). */
+    public function userfilesUncompressPostAsync($multi_userfile_mod_req, string $contentType = self::contentTypes['postUserfilesUncompress'][0])
+    {
+        return $this->postUserfilesUncompressAsync($multi_userfile_mod_req, $contentType);
+    }
+
+    /** Compatibility alias for postUserfilesUncompressAsyncWithHttpInfo(). */
+    public function userfilesUncompressPostAsyncWithHttpInfo($multi_userfile_mod_req, string $contentType = self::contentTypes['postUserfilesUncompress'][0])
+    {
+        return $this->postUserfilesUncompressAsyncWithHttpInfo($multi_userfile_mod_req, $contentType);
+    }
+
+    /** Compatibility alias for postUserfilesUncompressRequest(). */
+    protected function userfilesUncompressPostRequest($multi_userfile_mod_req, string $contentType = self::contentTypes['postUserfilesUncompress'][0])
+    {
+        return $this->postUserfilesUncompressRequest($multi_userfile_mod_req, $contentType);
+    }
 }
