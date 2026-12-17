@@ -13,7 +13,7 @@
 ###############################################################
 
 name: cbrain_ci
-on:   [ push, pull_request ]
+on:   [ push, pull_request, workflow_dispatch ]
 jobs:
   run-tests:
     name: Continuous Integration Tests
@@ -196,6 +196,68 @@ jobs:
           status=$?
           kill $(cat ../tmp/pids/server.pid)
           exit $status
+
+      ###########################################################
+      # MAIN TEST #5: GENERATED V8 CLIENTS
+      ###########################################################
+      - name: Start portal for v8 client smoke tests
+        id: v8_client_portal
+        if: ${{ failure() || success() }}
+        working-directory: BrainPortal
+        run: |
+          bundle exec rake db:seed:test:api
+          bundle exec rails server -b 127.0.0.1 -p 3001 -d -P "$RUNNER_TEMP/v8-client-portal.pid"
+          for attempt in {1..30}; do
+            if [[ "$(curl --silent --max-time 2 --output /dev/null --write-out '%{http_code}' http://127.0.0.1:3001/session.json)" == 401 ]]; then
+              exit 0
+            fi
+            sleep 1
+          done
+          tail -n 80 log/test.log
+          exit 1
+
+      - name: PHP v8 client and compatibility smoke tests
+        if: ${{ !cancelled() && steps.v8_client_portal.outcome == 'success' }}
+        working-directory: clients
+        env:
+          CBRAIN_URL: http://127.0.0.1:3001
+          CBRAIN_LOGIN: norm
+          CBRAIN_PASSWORD: norm_123
+        run: |
+          composer --working-dir=php install --no-dev --no-interaction
+          php smoke/php.php
+
+      - name: Python v8 client and compatibility smoke tests
+        if: ${{ !cancelled() && steps.v8_client_portal.outcome == 'success' }}
+        working-directory: clients
+        env:
+          CBRAIN_URL: http://127.0.0.1:3001
+          CBRAIN_LOGIN: norm
+          CBRAIN_PASSWORD: norm_123
+        run: |
+          python -m venv "$RUNNER_TEMP/cbrain-python-client"
+          "$RUNNER_TEMP/cbrain-python-client/bin/python" -m pip install ./python
+          "$RUNNER_TEMP/cbrain-python-client/bin/python" smoke/python.py
+
+      - name: Ruby v8 client and compatibility smoke tests
+        if: ${{ !cancelled() && steps.v8_client_portal.outcome == 'success' }}
+        working-directory: clients
+        env:
+          CBRAIN_URL: http://127.0.0.1:3001
+          CBRAIN_LOGIN: norm
+          CBRAIN_PASSWORD: norm_123
+        run: |
+          (cd ruby && gem build cbrain_client.gemspec --output "$RUNNER_TEMP/cbrain_client.gem")
+          gem install --no-document "$RUNNER_TEMP/cbrain_client.gem"
+          ruby smoke/ruby.rb
+
+      - name: Stop the v8 client smoke-test portal
+        if: ${{ always() && steps.v8_client_portal.outcome != 'skipped' }}
+        run: |
+          pid_file="$RUNNER_TEMP/v8-client-portal.pid"
+          if [[ -f "$pid_file" ]]; then
+            kill "$(cat "$pid_file")" || true
+          fi
 
       ###########################################################
       # Final notification
